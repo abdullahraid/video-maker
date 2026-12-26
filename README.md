@@ -1,0 +1,117 @@
+# Video Maker
+
+A local editor for scripted animation, recorded footage and mixed-media work. Use it from the terminal or give [the workflow](SKILL.md) to a collaborator. No account, plugin, hosted model or API key is required. The core uses Playwright. A separate [compatibility mode](ORIGINAL.md) includes the complete upstream source archive and uses optional Puppeteer. Rendering uses Chromium for Canvas and FFmpeg for composition, mixing, encoding and inspection.
+
+## First project
+
+Use Node.js 20+, npm, FFmpeg with libx264 and ffprobe. On a new machine run these commands from this directory.
+
+```sh
+npm ci
+npx playwright-core install chromium
+npm run doctor
+```
+
+With a compatible Chromium already installed you can skip the browser download and set CHROME to its executable. On macOS, for example, use `export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`. No network is needed for normal rendering.
+
+```sh
+node video.mjs new projects/first
+node video.mjs check projects/first
+node video.mjs preview projects/first 0 1.49 1.5 2 --safe
+node video.mjs draft projects/first
+node video.mjs render projects/first
+node video.mjs verify projects/first
+```
+
+**New creates a technical test slate.** Replace it before delivery. The template has an empty style object and no logo, palette, font assets, voice, soundtrack, ending, narrative structure or editorial policy. The numbered timing slate is disposable. Each project owns every creative decision. Use any directory, including a separate repository. The command refuses to overwrite an existing project. Keep source backups as the default projects/ folder is ignored by Git.
+
+See [Orbit](examples/orbit/scenes/film.js) for an isolated motion study. Run `npm run demo` to recreate it. It is never loaded by new projects. Run `npm test` to exercise the editor, including a short synthetic footage and sound test.
+
+## Editing
+
+| Project source | Purpose |
+| --- | --- |
+| BRIEF.md | Intent, audience, references, production constraints and shot plan |
+| facts.md | Private evidence and asset rights |
+| project.json | Frame size, rate, duration in seconds, media, cover time and timing options |
+| script.json | Ordered beats, narration, subtitles and scene-specific data |
+| style.json | Any JSON structure your own scene code needs |
+| assets/ | Local video, stills, fonts, effects and recorded audio |
+| scenes/film.js | Project-owned Canvas drawing and optional cover |
+| caption.txt | Exact public copy, exported verbatim |
+
+Use `preview DIR` to sample each beat or specify times in seconds. Add `--safe` for guides. Use `draft DIR 1.25 2.8` for a fast range at half size and full frame rate. A full draft or render writes **review.html** beside the MP4. Open it locally in an H.264-capable browser. Pick a beat, scrub, step by frame, adjust timing and edit copy. Download script.json, preserve your original, replace the project's source script and rebuild. The review page shows the last encode. Changing words does not re-record a voice. Full frame-accurate checks should use the exported file and ffprobe.
+
+Generated folders are build/preview, build/draft and build/render. Each successful command replaces its own folder. Save versions elsewhere. Do not run two builds of the same kind for the same project concurrently. The final package includes final.mp4, cover.jpg, subtitles.srt, caption.txt, master.wav, sheet.jpg, qc.json, review.html, timeline.json and narration.txt. Only send the selected delivery files. The timeline, script and review page can contain internal material.
+
+## Timeline
+
+The first beat begins at 0. Each beat ends at the next start or the project duration. Use unique IDs with letters, digits, hyphens or underscores. Display boundaries round to the nearest frame. The total rounds up. Use independent fields for speech, designed text and subtitle text. Omit unused fields. No text is automatically spoken or burned into the video.
+
+```json
+[
+  {"id":"start","at":0,"text":"A","say":"First phrase","subtitle":"First phrase","subtitleEnd":1.3},
+  {"id":"detail","at":1.5,"clip":"assets/select.mp4","in":2,"subtitle":"Second phrase"}
+]
+```
+
+To use footage, supply a local clip and an optional source in-point. It fills the canvas with a center crop. The source must have enough material. Draw a transparent overlay in film.js. To include source sound, add the same file to the audio list, with matching in, at and duration. For a still, map a name to its path in project.images and use that name as beat.image in the slate or draw it using images[name]. Local font entries take file, family and optional weight and style. Use CSS font names in your drawing code. For right-to-left copy set ctx.direction and ctx.textAlign in the project.
+
+### Recording and alignment
+
+Record separately with any tool. Use one joined take where appropriate. Set project.alignment to a project-relative JSON file. The editor can work entirely with manual beat times. Alignment example with seconds relative to the beginning of each line follows.
+
+```json
+{"lines":[{"id":"detail","orig_start":1.6,"words":[{"w":"Second","s":0.04,"e":0.33},{"w":"phrase","s":0.35,"e":0.9}]}]}
+```
+
+An explicit beat.at wins over orig_start for the picture. Word cues use orig_start, falling back to beat.at. Cue names are `line:detail` and `word:detail:0` with zero-based word indices. Use them in cue(), coverAt, retime and audio. Set subtitleStart and subtitleEnd for independent SRT boundaries. Times are absolute seconds on the final playback clock. Apply any voice cuts or speed changes to the recording and its timing file together.
+
+Add these fields to project.json for local audio. Use only material you are entitled to use. Inputs can be any audio format supported by FFmpeg.
+
+```json
+{
+  "alignment":"assets/words.json",
+  "audio":[
+    {"file":"assets/take.wav","role":"voice","gainDb":-1},
+    {"file":"assets/click.wav","at":"word:detail:0","offset":-0.02,"gainDb":-12},
+    {"file":"assets/room.wav","in":1,"duration":3,"fadeIn":0.1,"fadeOut":0.4,"gainDb":-24}
+  ]
+}
+```
+
+Audio defaults to time zero at unity gain. A short source ends naturally. Specify duration to trim deliberately and time a fade-out relative to that trim. A voice role guards against accidentally clipping the end of a long recording with known duration. The independent 48 kHz stereo mix includes a limiter. Set levels according to the brief and read qc.json. No audio inputs produce a silent stereo track.
+
+## Motion API
+
+Export a synchronous `draw({ctx, w, h, frame, t, lt, u, p, beat, style, images, subtitle, cue, m, art, motion})` from scenes/film.js. Use sibling ES modules for larger films. Export `cover` with the same arguments for custom cover artwork. Otherwise coverAt samples the film. Draw from time alone. Each frame starts with a cleared canvas. Avoid wall clocks, random state and previous-frame dependencies. Use trusted project code and project-relative assets only.
+
+- ctx is a standard Canvas 2D context. w and h always use the full design resolution. p is the compiled project including beats, cue times and style. t is global seconds. lt is local seconds. u runs from 0 to just below 1 within a beat.
+- cue('word:detail:0') gives an exact playback time. Use t for sync-sensitive actions, subtitles and text. A single draw function runs across every boundary. Draw global continuity or make cuts as the brief requires.
+- m provides clamp, mix, progress, smooth, travel, camera, through and retime. See [the math](engine/motion.js). m.travel takes normalized progress and an optional acceleration fraction. m.camera takes time, initial [x,y,zoom] and moves [start,end,x,y,zoom,optionalRamp]. Overlap the intervals for a flowing path. Use m.through(ctx, camera, w/2, h/2, paint) to draw in world coordinates.
+- Optional project.retime pairs map playback seconds or cues to design seconds. For example `[[0,0],["line:detail",1.3],[3,3]]`. art uses the exact mapping. motion applies an optional smoothing radius in seconds, e.g. `"smoothing":0.2`, to soften changes in speed. Both equal t without anchors. For physics, compute related positions from the same clock.
+- For project-specific preview guides set safe to [left,top,right,bottom] as fractions of the frame.
+
+## Transitions
+
+Test the independent [transition project](examples/transitions/script.json) with `node video.mjs render examples/transitions`. Set the incoming beat's transition in review.html or directly in script.json. Omit the field for a hard cut or continuous global animation.
+
+```json
+{"id":"next","at":2.5,"transition":{"type":"wipe","dir":"up","dur":0.5}}
+```
+
+All ten types are supported. Choose cut, crossfade, dip, flash, wipe, push, zoom, iris, blinds or glitch. A transition is centered on the beat boundary. The adjacent halves must fit and cannot overlap another transition. Duration defaults to 0.4 seconds. Both scenes draw during the overlap. lt may be negative or extend past the beat. u is clamped. A transition between recorded clips holds the first or last selected image beyond the trim. Audio keeps its own timing. Set fades explicitly. The source engine is available separately for exact legacy visuals.
+
+- Set dir to ltr, rtl, up or down for push and wipe. Set at to [x,y] in design pixels for iris. Set n for blinds. Set color for dip or flash. Use color with bar for a visible reveal outline. Set ease to linear for a constant-speed push, wipe or zoom.
+- For optional temporal sampling, add `"motionBlur":{"samples":4,"shutter":0.5,"transitions":true,"ranges":[[1,1.5]]}` to project.json. Set blur to true on a beat to sample its entire duration. This resamples drawing and transitions within the shutter interval. It does not invent intermediate footage. A film can export overlay(args) to draw sharp, fixed elements after compositing.
+- The archive, inventory and MIT notice are in upstream/. See [original tools](ORIGINAL.md) for all 112 moves, the 3D engine, beat timing and additional workflows.
+
+## Delivery quality
+
+Defaults are 1080 × 1920 at 60 fps. Set any even width and height in project.json, including landscape or square. Set samples to 2 for 2× spatial supersampling with Lanczos downscaling of fine artwork. It costs more time and memory. Each output frame is drawn directly at its own timestamp. A 30 fps source still contains only 30 unique source frames per second.
+
+The final uses lossless PNG frame transport, H.264 CRF 15, SDR BT.709, 4:2:0, AAC stereo at 48 kHz and fast start. Use SDR footage prepared for this color space. HDR tone mapping and color grading are outside this editor. The QC pass decodes the complete movie and checks video timestamps, stream formats, frame count and audio duration. It reports integrated loudness, true peak, repeated downscaled luma frames and times of the largest visual changes. Intentional holds and cuts can register. Use these measurements to find frames to inspect. Listen to the result and review text, attribution, transitions and crops manually.
+
+## Design lineage
+
+The preview, range and cue workflow was informed by [video-ad-editor](https://github.com/majedphotos/video-ad-editor). This implementation uses a standalone renderer, independent motion functions and ordinary project files. There is no runtime dependency on the original plugin. It does not import historical project formats, generate voice, publish, schedule, or transmit your files.

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:1300px;background:#141519;color:#f4f4f6;font:15px/1.45 system-ui}
+header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font-size:21px;font-weight:600;margin:0}output,small{font-variant-numeric:tabular-nums;color:#b5bac7}
+main{display:grid;grid-template-columns:1fr minmax(320px, .75fr);gap:24px;margin:20px auto}
+video{width:100%;height:100%;max-height:65vh;display:block;background:#090a0d;border-radius:8px}
+button,input,textarea,select{font:inherit;color:inherit;padding:9px 13px;border:1px solid #44454a;border-radius:6px;background:#23252d}
+button,select{cursor:pointer}button:hover{background:#363943}button:disabled{opacity:.5}
+#save,#track .active{color:#121514;background:#97e3c2}
+label{display:block;color:#bbc1cc;font-size:13px;margin:10px 0 4px}
+textarea{width:100%;resize:vertical;display:block;min-height:60px;background:#1b1d22}
+#track{display:flex;gap:2px;position:relative;margin:12px 0 16px}
+#track button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:10px 0;border:none}
+#needle{position:absolute;height:calc(100% + 10px);width:2px;top:-5px;background:white;pointer-events:none;box-shadow:0 0 3px #000}
+#status{color:#ffcb8b}#at{width:110px}
+@media(max-width:720px){body{padding:14px}main{grid-template-columns:1fr}video{height:44vh}}
+</style>
+<header><h1>Timeline review</h1><output id="meta"></output><button id="save">Download script.json</button></header>
+<main>
+<video id="movie" controls playsinline preload="auto"></video>
+<section>
+<div class="row"><select id="beat" aria-label="Select beat"></select><button id="seek">Go to beat</button></div>
+<label for="at">Start in seconds</label>
+<div class="row"><input type="number" step="any" min="0" id="at"><button id="mark">Set to playhead</button></div>
+<label for="effect">Incoming transition and duration in seconds</label>
+<div class="row"><select id="effect"></select><input id="length" type="number" min="0.01" step="any" aria-label="Duration" style="width:100px"></div>
+<label for="text">Screen copy</label><textarea dir="auto" id="text"></textarea>
+<label for="say">Spoken line</label><textarea dir="auto" id="say"></textarea>
+<label for="subtitle">Subtitle</label><textarea dir="auto" id="subtitle"></textarea>
+<p id="status" role="status"></p>
+</section>
+</main>
+<footer><div class="row"><button id="prev">−1 frame</button><button id="next">+1 frame</button><output id="time"></output></div><small>Rendered picture and sound stay fixed until you rebuild.</small></footer>
+<div id="track"></div>
+<small>Keep a copy of the previous script. Replace the project’s script.json with your download, then render again. Recorded speech needs a separate audio edit.</small>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+const $=id=>document.getElementById(id)
+const {lines,fps,frames,width,height,movie,starts}=JSON.parse($('data').textContent)
+const v=$('movie'), duration=frames/fps
+v.src=movie
+$('meta').textContent=[width+' × '+height, fps+' fps',duration.toFixed(2)+' s'].join('   ·   ')
+let current=0
+const fields=['text','say','subtitle']
+function seek(time) {
+  v.pause()
+  v.currentTime=Math.max(0,Math.min((frames-1)/fps,time))
+}
+function track() {
+  $('track').replaceChildren()
+  lines.forEach((b,i)=>{
+    const el=document.createElement('button')
+    el.textContent=b.id
+    el.title=b.id+' · '+starts[i].toFixed(3)+' s'
+    el.style.flex=((starts[i+1]??duration)-starts[i])+' 1 0'
+    if (i===current) el.className='active'
+    el.onclick=()=>{select(i);seek(starts[i])}
+    $('track').append(el)
+  })
+  const needle=document.createElement('div')
+  needle.id='needle'
+  $('track').append(needle)
+}
+function select(i) {
+  current=i
+  $('beat').selectedIndex=i
+  fields.forEach(id=>$(id).value=lines[i][id]??'')
+  const tr=lines[i].transition
+  $('effect').value=tr?.type??tr??'cut'
+  $('length').value=tr?.dur??.4
+  $('effect').disabled=i===0
+  $('length').disabled=i===0 || $('effect').value==='cut'
+  $('at').value=starts[i]
+  $('at').disabled=$('mark').disabled=i===0
+  $('status').textContent=''
+  track()
+}
+for(const type of ['cut','crossfade','dip','flash','wipe','push','zoom','iris','blinds','glitch'])
+  $('effect').add(new Option(type,type))
+$('length').onchange=$('effect').onchange=()=>{
+  const type=$('effect').value
+  const dur=$('length').valueAsNumber
+  const previous=lines[current].transition
+  if(type==='cut') delete lines[current].transition
+  else if(Number.isFinite(dur) && dur*fps>=2) lines[current].transition={
+    ...(previous?.type===type?previous:{}),type,dur}
+  else {select(current);$('status').textContent='Use at least two frames.';return}
+  select(current)
+}
+lines.forEach((b,i)=>$('beat').add(new Option(b.id,i)))
+$('beat').onchange=e=>select(+e.target.value)
+$('seek').onclick=()=>seek(starts[current])
+fields.forEach(id=>$(id).oninput=()=>{lines[current][id]=$(id).value})
+function move(t) {
+  const frame=Math.round(t*fps)
+  if (frame>Math.round(starts[current-1]*fps) && frame<Math.round((starts[current+1]??duration)*fps)) {
+    starts[current]=lines[current].at=t
+    $('status').textContent=''
+    track()
+  } else $('status').textContent='Start must fall between the adjacent beats. Previous time retained.'
+  $('at').value=starts[current]
+}
+$('at').onchange=()=>move($('at').valueAsNumber)
+$('mark').onclick=()=>move(Math.round(v.currentTime*fps)/fps)
+$('prev').onclick=()=>seek((Math.round(v.currentTime*fps)-1)/fps)
+$('next').onclick=()=>seek((Math.round(v.currentTime*fps)+1)/fps)
+$('save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(lines,null,2)+'\n'],{type:'application/json'}))
+  a.download='script.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+select(0)
+function tick(){
+  $('time').textContent=v.currentTime.toFixed(3)+' s  ·  '+Math.min(frames-1,Math.floor(v.currentTime*fps+.0001))+' / '+(frames-1)
+  $('needle').style.left=100*v.currentTime/duration+'%'
+  requestAnimationFrame(tick)
+}
+tick()
+</script></html>

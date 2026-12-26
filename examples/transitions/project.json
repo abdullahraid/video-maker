@@ -1,0 +1,12 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 60,
+  "duration": 11,
+  "coverAt": 5,
+  "motionBlur": {
+    "transitions": true,
+    "samples": 3,
+    "shutter": 0.5
+  }
+}

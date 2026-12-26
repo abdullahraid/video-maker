@@ -1,0 +1,24 @@
+{
+  "name": "video-maker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local, project-driven motion design and video assembly",
+  "bin": {
+    "video-maker": "./video.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node video.mjs doctor",
+    "demo": "node video.mjs render examples/orbit"
+  },
+  "dependencies": {
+    "playwright-core": "1.62.1"
+  },
+  "optionalDependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

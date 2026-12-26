@@ -1,0 +1,97 @@
+[
+  {
+    "id": "start",
+    "at": 0,
+    "index": 0
+  },
+  {
+    "id": "cut",
+    "at": 1,
+    "transition": {
+      "type": "cut",
+      "dur": 0.6
+    },
+    "index": 1
+  },
+  {
+    "id": "crossfade",
+    "at": 2,
+    "transition": {
+      "type": "crossfade",
+      "dur": 0.6
+    },
+    "index": 2
+  },
+  {
+    "id": "dip",
+    "at": 3,
+    "transition": {
+      "type": "dip",
+      "dur": 0.6
+    },
+    "index": 3
+  },
+  {
+    "id": "flash",
+    "at": 4,
+    "transition": {
+      "type": "flash",
+      "dur": 0.6
+    },
+    "index": 4
+  },
+  {
+    "id": "wipe",
+    "at": 5,
+    "transition": {
+      "type": "wipe",
+      "dur": 0.6
+    },
+    "index": 5
+  },
+  {
+    "id": "push",
+    "at": 6,
+    "transition": {
+      "type": "push",
+      "dur": 0.6
+    },
+    "index": 6
+  },
+  {
+    "id": "zoom",
+    "at": 7,
+    "transition": {
+      "type": "zoom",
+      "dur": 0.6
+    },
+    "index": 7
+  },
+  {
+    "id": "iris",
+    "at": 8,
+    "transition": {
+      "type": "iris",
+      "dur": 0.6
+    },
+    "index": 8
+  },
+  {
+    "id": "blinds",
+    "at": 9,
+    "transition": {
+      "type": "blinds",
+      "dur": 0.6
+    },
+    "index": 9
+  },
+  {
+    "id": "glitch",
+    "at": 10,
+    "transition": {
+      "type": "glitch",
+      "dur": 0.6
+    },
+    "index": 10
+  }
+]

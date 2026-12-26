@@ -1,0 +1,10 @@
+{
+  "width": 1080, "height": 1920, "fps": 60,
+  "palette": {}, "fonts": {}, "images": {},
+  "post": {"grain":0, "vignette":0},
+  "timing": {"snap":"none","keepOriginal":true},
+  "scenes": [
+    {"id":"first", "file":"scenes/first.js", "duration":1.5},
+    {"id":"second","file":"scenes/second.js","duration":1.5}
+  ]
+}

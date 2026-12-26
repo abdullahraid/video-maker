@@ -1,0 +1,2522 @@
+{
+  "repo": "https://github.com/majedphotos/video-ad-editor",
+  "version": "6.15.0",
+  "commit": "f50b8d4d69a84e27b5a124baa59d2e3f87ec7f2c",
+  "archiveSha256": "61f850af69dd457362b3c736d17f81bf5c750b096feed559f83cfaf6c7b8d6fa",
+  "files": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "sha": "c80dd915fd030f48490077ae3ffede5dee4f167f",
+      "mode": "100644",
+      "size": 407
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha": "7929992f9ca26c81baf112bf3f25e253fe7690a2",
+      "mode": "100644",
+      "size": 603
+    },
+    {
+      "path": ".gitignore",
+      "sha": "2ece89de06684746c435c69c61b97b9a1863d132",
+      "mode": "100644",
+      "size": 607
+    },
+    {
+      "path": "LICENSE",
+      "sha": "844c092d748d12cc4d56f783be55a537ffc34e82",
+      "mode": "100644",
+      "size": 1070
+    },
+    {
+      "path": "README.md",
+      "sha": "e476e7196c682acf768cc39cddfe6b524e96386f",
+      "mode": "100644",
+      "size": 55106
+    },
+    {
+      "path": "_pkg/add-marketplace.gif",
+      "sha": "6f893dd2a0cf7812e945020cfa9cdf0acb4d57c0",
+      "mode": "100644",
+      "size": 2220757
+    },
+    {
+      "path": "_pkg/btn-install.png",
+      "sha": "6de46f8f2c9820f417b9f7afbecc580a1fb2bf10",
+      "mode": "100644",
+      "size": 13732
+    },
+    {
+      "path": "_pkg/btn-start.png",
+      "sha": "a9e7962c58bc75118b81ce9706f29c2d9dac8812",
+      "mode": "100644",
+      "size": 13341
+    },
+    {
+      "path": "_pkg/capcut-timeline.jpg",
+      "sha": "a2075f253795371515dee5608f5eaa41a8c25482",
+      "mode": "100644",
+      "size": 161624
+    },
+    {
+      "path": "_pkg/course-banner.png",
+      "sha": "83d24cf53d3845dd21af4011ca5f6777e538f664",
+      "mode": "100644",
+      "size": 358863
+    },
+    {
+      "path": "_pkg/cover_reel.jpg",
+      "sha": "84ab8bd4c186859972ffe124deaadd83c488db94",
+      "mode": "100644",
+      "size": 45708
+    },
+    {
+      "path": "_pkg/demo.gif",
+      "sha": "576a8463d3174c3124ea881ba224517e23ba1efe",
+      "mode": "100644",
+      "size": 1774240
+    },
+    {
+      "path": "_pkg/download-button.png",
+      "sha": "0f098e189a2f2032019c4a7e5b378c72ff181d98",
+      "mode": "100644",
+      "size": 14523
+    },
+    {
+      "path": "_pkg/f_cover.png",
+      "sha": "bcf0df4c6e16d1e7663e6e464ceaaa1acf565c35",
+      "mode": "100644",
+      "size": 238863
+    },
+    {
+      "path": "_pkg/f_refs.png",
+      "sha": "44a75d1853b9da959948751892473067d1e7abb9",
+      "mode": "100644",
+      "size": 124105
+    },
+    {
+      "path": "_pkg/f_web.png",
+      "sha": "8e673dfdb12aa98d0f2a64762e08c4afe98b7f7d",
+      "mode": "100644",
+      "size": 123516
+    },
+    {
+      "path": "_pkg/f_wide.png",
+      "sha": "7e67413804882193f238deacab0b0d0b7a1c4f95",
+      "mode": "100644",
+      "size": 287092
+    },
+    {
+      "path": "_pkg/group-banner.png",
+      "sha": "7ba2074e9012cd493e01b434e735a94c8e789945",
+      "mode": "100644",
+      "size": 361674
+    },
+    {
+      "path": "_pkg/hair-cut.jpg",
+      "sha": "51416df2a7a317c6cd5e110c92298e27045dfc91",
+      "mode": "100644",
+      "size": 239657
+    },
+    {
+      "path": "_pkg/hero.png",
+      "sha": "cc351f4d97dfe9392c016c2962805a5c9e979301",
+      "mode": "100644",
+      "size": 481455
+    },
+    {
+      "path": "_pkg/install.gif",
+      "sha": "13edfb2e13d37c03b4a91cdae66cfd1bf024f641",
+      "mode": "100644",
+      "size": 160117
+    },
+    {
+      "path": "_pkg/mac.gif",
+      "sha": "3c43cbee60da0a2636f2fa36d1612c7fdcea47fc",
+      "mode": "100644",
+      "size": 3787860
+    },
+    {
+      "path": "_pkg/machine.gif",
+      "sha": "4ffd22dcf19644d4befa44abed15b05e571e585e",
+      "mode": "100644",
+      "size": 4342167
+    },
+    {
+      "path": "_pkg/mobile-banner.jpg",
+      "sha": "f11330bf57238585b4e549953117b033111cfbd5",
+      "mode": "100644",
+      "size": 86034
+    },
+    {
+      "path": "_pkg/montage.gif",
+      "sha": "b41ace776689cddab5b3b1e30b1c45c295a78dab",
+      "mode": "100644",
+      "size": 2650814
+    },
+    {
+      "path": "_pkg/motion.gif",
+      "sha": "31e02ff5866907135b154f44f9985a8938dec7ee",
+      "mode": "100644",
+      "size": 2021928
+    },
+    {
+      "path": "_pkg/moves-all-100.gif",
+      "sha": "fa606ebf062fc5b26f12c17057a4dae6111ee071",
+      "mode": "100644",
+      "size": 5597552
+    },
+    {
+      "path": "_pkg/moves.gif",
+      "sha": "5a59bf217d8806597ae67eec64c2539d7118621b",
+      "mode": "100644",
+      "size": 569500
+    },
+    {
+      "path": "_pkg/onboarding.jpg",
+      "sha": "10013fe3709f164edf0f3d9f88417ca63067680e",
+      "mode": "100644",
+      "size": 63852
+    },
+    {
+      "path": "_pkg/remotion.jpg",
+      "sha": "ea86c71384919696b80e85616ad580b42e0c6a18",
+      "mode": "100644",
+      "size": 89694
+    },
+    {
+      "path": "_pkg/soft-cut.gif",
+      "sha": "5c5ea5485534262ba4e19b9ae3af433a4bca7466",
+      "mode": "100644",
+      "size": 4949112
+    },
+    {
+      "path": "_pkg/stage-wall.jpg",
+      "sha": "090e2455f2bd1bcf500f37c560f3a6db5ee097aa",
+      "mode": "100644",
+      "size": 91099
+    },
+    {
+      "path": "_pkg/start-steps.png",
+      "sha": "fb9e7a2009d66b4e5acc25865423ae28908b2ba5",
+      "mode": "100644",
+      "size": 94889
+    },
+    {
+      "path": "_pkg/step-1-settings.jpg",
+      "sha": "3ae85c1d1ab2cf333dc8bae5d93721cd6290cb6f",
+      "mode": "100644",
+      "size": 25270
+    },
+    {
+      "path": "_pkg/step-2-plugins.jpg",
+      "sha": "1c896c77cb2219fd57e7f73913bbee351392da07",
+      "mode": "100644",
+      "size": 27111
+    },
+    {
+      "path": "_pkg/step-3-add-marketplace.jpg",
+      "sha": "6776d690d2cf7943b8f517befeec61f758d0c8cc",
+      "mode": "100644",
+      "size": 41741
+    },
+    {
+      "path": "_pkg/step-4-majed-video.jpg",
+      "sha": "70213d383ad812b95e6d68406be555ff091aeac2",
+      "mode": "100644",
+      "size": 24478
+    },
+    {
+      "path": "_pkg/step-5-manage.jpg",
+      "sha": "91d117a3f4619216322be5a5648f4b3ef346c753",
+      "mode": "100644",
+      "size": 41959
+    },
+    {
+      "path": "_pkg/step-6-sync.jpg",
+      "sha": "f57d5b693617389da2b23dddffc15528a4736380",
+      "mode": "100644",
+      "size": 31440
+    },
+    {
+      "path": "_pkg/styles-17.gif",
+      "sha": "ab7f2ce2976c7671aca15d4d04d42c402ed8b435",
+      "mode": "100644",
+      "size": 1987938
+    },
+    {
+      "path": "_pkg/talk.gif",
+      "sha": "c9ec6adcc6476192c7b2ddbbe591cde11a9fdcce",
+      "mode": "100644",
+      "size": 2655095
+    },
+    {
+      "path": "_pkg/thumb_yt.jpg",
+      "sha": "fe211cb2e0731ffa6e4fea48407582a6c8e03136",
+      "mode": "100644",
+      "size": 44205
+    },
+    {
+      "path": "_pkg/timeline.jpg",
+      "sha": "e35648ff11e70054f0173a81ceef4b71f503a5e6",
+      "mode": "100644",
+      "size": 62313
+    },
+    {
+      "path": "_pkg/timeline_mobile.jpg",
+      "sha": "ef0982537387b9c04a3687856b9320128e57845a",
+      "mode": "100644",
+      "size": 46056
+    },
+    {
+      "path": "_pkg/yt-playlist-video.jpg",
+      "sha": "6ad07abb01befdd44d0e773b6ee9d313e5347ad9",
+      "mode": "100644",
+      "size": 89452
+    },
+    {
+      "path": "film-video/SKILL.md",
+      "sha": "ac4cc4027133c0e7016bc113063883c9bfe0a448",
+      "mode": "100644",
+      "size": 3214
+    },
+    {
+      "path": "montage-video/SKILL.md",
+      "sha": "9a4419418de55e4f51885792191d22c9443375b9",
+      "mode": "100644",
+      "size": 2478
+    },
+    {
+      "path": "motion-video/SKILL.md",
+      "sha": "33a85ea076b410b84c7628bc0e587200bac860f1",
+      "mode": "100644",
+      "size": 5111
+    },
+    {
+      "path": "podcast-video/SKILL.md",
+      "sha": "ca92ae7d5c027276f3d7b5ba44d2ad28f2886140",
+      "mode": "100644",
+      "size": 4621
+    },
+    {
+      "path": "review-video/SKILL.md",
+      "sha": "7c2eb2d42906bdb33049fed328c95d15257a3d93",
+      "mode": "100644",
+      "size": 3808
+    },
+    {
+      "path": "thumbnail-video/SKILL.md",
+      "sha": "a4695a1ea18d1d1ef45ccb9af94fe74884a0d892",
+      "mode": "100644",
+      "size": 4446
+    },
+    {
+      "path": "tools/build-release.sh",
+      "sha": "80586a486754c60570981f310f660b39cf650b68",
+      "mode": "100644",
+      "size": 5539
+    },
+    {
+      "path": "tools/build_sfx_bank.py",
+      "sha": "b7dd7994224f06404f893394aaa9cd0291545345",
+      "mode": "100644",
+      "size": 3468
+    },
+    {
+      "path": "tools/color-check.sh",
+      "sha": "d7d58e7061de0e842e4a87f15ab32c13672c3caf",
+      "mode": "100755",
+      "size": 7829
+    },
+    {
+      "path": "video-ad-editor.skill",
+      "sha": "d5ec67cc122e11d4d0d3467cc825836e41870b2e",
+      "mode": "100644",
+      "size": 3800589
+    },
+    {
+      "path": "video-ad-editor/SKILL.md",
+      "sha": "227c09f553a48efbaa6076392b82c6f3d19fd86f",
+      "mode": "100644",
+      "size": 48226
+    },
+    {
+      "path": "video-ad-editor/VERSION",
+      "sha": "32a4522f9e7dd6c636da631f072336628c9275c5",
+      "mode": "100644",
+      "size": 6
+    },
+    {
+      "path": "video-ad-editor/img/behind.jpg",
+      "sha": "c459ad698229050735b681b0d84fedab428b815e",
+      "mode": "100644",
+      "size": 34090
+    },
+    {
+      "path": "video-ad-editor/img/final.jpg",
+      "sha": "2cce44ebefa6a6ac0054276f349d7e70d456a193",
+      "mode": "100644",
+      "size": 29639
+    },
+    {
+      "path": "video-ad-editor/img/safe.jpg",
+      "sha": "8b90df8eaed3a19788e8b8d059db3b75c1c6b2bc",
+      "mode": "100644",
+      "size": 28860
+    },
+    {
+      "path": "video-ad-editor/img/studio-guides.png",
+      "sha": "4ffcf7dbf7a54d15fdb82d7bc901e6a42bc785f1",
+      "mode": "100644",
+      "size": 800540
+    },
+    {
+      "path": "video-ad-editor/img/studio.png",
+      "sha": "63bb8a41f632a30d849d67f9f10b8f2203330383",
+      "mode": "100644",
+      "size": 817861
+    },
+    {
+      "path": "video-ad-editor/img/timeline.png",
+      "sha": "86026457a5308e7959c606241e9446a3e3d64f48",
+      "mode": "100644",
+      "size": 130980
+    },
+    {
+      "path": "video-ad-editor/img/wave.png",
+      "sha": "007aebdc48198bfa1a3bfe57b03d9b04012150b8",
+      "mode": "100644",
+      "size": 4758
+    },
+    {
+      "path": "video-ad-editor/motion/.gitignore",
+      "sha": "4102f77236179a6555eea8c4508695fe430905ed",
+      "mode": "100644",
+      "size": 89
+    },
+    {
+      "path": "video-ad-editor/motion/ENGINE-API.md",
+      "sha": "c4a56540810c6be00ce2e4bc2e6565ecd7933f74",
+      "mode": "100644",
+      "size": 24318
+    },
+    {
+      "path": "video-ad-editor/motion/README.md",
+      "sha": "4764ca84470b829d99b4c34007d78ae95d68baa9",
+      "mode": "100644",
+      "size": 2377
+    },
+    {
+      "path": "video-ad-editor/motion/audio.py",
+      "sha": "50198b325a107cf425120e18bbf44a45d78074eb",
+      "mode": "100644",
+      "size": 44420
+    },
+    {
+      "path": "video-ad-editor/motion/device3d.html",
+      "sha": "693e8a8d8d881a82079658d7c8bc481056f80ed6",
+      "mode": "100644",
+      "size": 12993
+    },
+    {
+      "path": "video-ad-editor/motion/engine.html",
+      "sha": "171a254a0f1df5b77981c3707e6cfb07eb695542",
+      "mode": "100644",
+      "size": 1634
+    },
+    {
+      "path": "video-ad-editor/motion/engine.js",
+      "sha": "0311fd01aabef754caf729a65c71352076187a17",
+      "mode": "100644",
+      "size": 69941
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/assets/words3d.json",
+      "sha": "e4b4a233dbda30b06c009151440161bfbdffcc27",
+      "mode": "100644",
+      "size": 33268
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/lib/look.js",
+      "sha": "bc05c7a7efc4da03a788c5e1e836ed54bfe86d08",
+      "mode": "100644",
+      "size": 1689
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/motion.mjs",
+      "sha": "b92519c3e0fa5959fbce44eeccb17b3431df9c83",
+      "mode": "100644",
+      "size": 5245
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/project.json",
+      "sha": "e1714af3548e104b7e7ff4d55b970efb4f9232bf",
+      "mode": "100644",
+      "size": 1953
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/scenes/s1_devices.js",
+      "sha": "71c7ce72621633d8eb92227a79b9f97f8337ab19",
+      "mode": "100644",
+      "size": 11040
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/scenes/s2_words.js",
+      "sha": "f270b61a67e1627209ca5159f611dbf1ca289afe",
+      "mode": "100644",
+      "size": 5200
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/scenes/s3_logo.js",
+      "sha": "301d2c5265d9f2a0462f6283d0a618cc128ec3c0",
+      "mode": "100644",
+      "size": 3031
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/scenes/s4_free.js",
+      "sha": "2c9362ce1ffeb31110d9fdd2c3973d7233c70f71",
+      "mode": "100644",
+      "size": 3199
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/scenes/s5_cta.js",
+      "sha": "6fb17c83b904136fc5214b972e7a4da2ccf07012",
+      "mode": "100644",
+      "size": 5063
+    },
+    {
+      "path": "video-ad-editor/motion/examples/devices-3d/timeline.json",
+      "sha": "dd5c45d3d552acdcbd9bdc137b29b7363be095f6",
+      "mode": "100644",
+      "size": 10908
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/assets/dryer.json",
+      "sha": "447b288072820f7984ce178a8954a061c436397e",
+      "mode": "100644",
+      "size": 51751
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/assets/micro.json",
+      "sha": "551fe7be57a60086b0a5fe82a128e610f6858a05",
+      "mode": "100644",
+      "size": 67143
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/facts.md",
+      "sha": "0d4054c673ff637c1796e44f3cf6d360c8969eb2",
+      "mode": "100644",
+      "size": 1144
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/machines/dryer.mjs",
+      "sha": "92109eee34d40dad899fd8daf36e00d187edadf8",
+      "mode": "100644",
+      "size": 4794
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/machines/iso-kit.mjs",
+      "sha": "73f10a4b5cd5ff0b986f7aaf9815975e46cc58da",
+      "mode": "100644",
+      "size": 36450
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/machines/lib.mjs",
+      "sha": "2d791ad3d1ce094bbe22ce85c75e41b7e1a4edc3",
+      "mode": "100644",
+      "size": 4451
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/machines/micro.mjs",
+      "sha": "b11973b478b97f31ba5d9cd58b4e1561b3f3fd19",
+      "mode": "100644",
+      "size": 4919
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/project.json",
+      "sha": "32cfddea815c2ebeca012c3c62c5fdd67ff1995a",
+      "mode": "100644",
+      "size": 756
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/scenes/_iso.js",
+      "sha": "10a3b8aae9fa9d034dd491061b50f4090c4a586f",
+      "mode": "100644",
+      "size": 8007
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/scenes/dryer.js",
+      "sha": "471b135a18c0ee76f69d1d73a09dc9a85db7ef23",
+      "mode": "100644",
+      "size": 4227
+    },
+    {
+      "path": "video-ad-editor/motion/examples/machine/scenes/micro.js",
+      "sha": "e0f0ec725a958456865b6e622b15da4dd261152b",
+      "mode": "100644",
+      "size": 5978
+    },
+    {
+      "path": "video-ad-editor/motion/examples/one-take/project.json",
+      "sha": "5433d6845e7328259ace135975eb546b2c09872e",
+      "mode": "100644",
+      "size": 543
+    },
+    {
+      "path": "video-ad-editor/motion/examples/one-take/scenes/s1.js",
+      "sha": "1178e2ed498c37e4abeed2bb529d378c3ea81234",
+      "mode": "100644",
+      "size": 13519
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/project.json",
+      "sha": "4a307404576217dc0333686d2657a2cdea6d7d2d",
+      "mode": "100644",
+      "size": 1787
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/bank.js",
+      "sha": "ca8af93a003c64f92168b3f13aab81de1984fbff",
+      "mode": "100644",
+      "size": 1480
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/cover.js",
+      "sha": "9b666f625599ff8510a5deb23579ce2d37488ae1",
+      "mode": "100644",
+      "size": 1836
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/montage.js",
+      "sha": "5d6c831643812694a2b6527fe548047911b863d4",
+      "mode": "100644",
+      "size": 2245
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/motion3d.js",
+      "sha": "cb458aaafdd4ac795cd7693b73c42bc3481f2fee",
+      "mode": "100644",
+      "size": 2207
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/podcast.js",
+      "sha": "ef96332ef6dee2dffcde8d3e5dea9ec53671a9fb",
+      "mode": "100644",
+      "size": 2844
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/reel.js",
+      "sha": "fe04fd37f36b1908cf41363d658c061046f39d84",
+      "mode": "100644",
+      "size": 79
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/stage.js",
+      "sha": "9d74461863e6cd9223c67eb52825cc8dcdecb4e9",
+      "mode": "100644",
+      "size": 7208
+    },
+    {
+      "path": "video-ad-editor/motion/examples/stage-wall/scenes/wall.js",
+      "sha": "dae4b960f18fab3b6ecb1c42fd7c2c5ce7919054",
+      "mode": "100644",
+      "size": 2859
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/AmiriQuran-Regular.ttf",
+      "sha": "2a4de2c4fd3e6fd23656586151935a98723acaff",
+      "mode": "100644",
+      "size": 136920
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/ArefRuqaa-Bold.ttf",
+      "sha": "f5622cd3dbc6970f215cd451648500f9db9a582f",
+      "mode": "100644",
+      "size": 123852
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/ArefRuqaa-Regular.ttf",
+      "sha": "49e2c4e29ee2e24c4e36a8857f45a24d13d103f3",
+      "mode": "100644",
+      "size": 110696
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/Cairo-VF.ttf",
+      "sha": "25641b1c828857698457bcd9f5a102616b4e8033",
+      "mode": "100644",
+      "size": 599548
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/IBMPlexSansArabic-Bold.ttf",
+      "sha": "211ff62d8d1778bff69a1b3a906b2ad1686564bc",
+      "mode": "100644",
+      "size": 246992
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/IBMPlexSansArabic-Regular.ttf",
+      "sha": "e779068718b9801b809605b2bf3067121cce524c",
+      "mode": "100644",
+      "size": 235924
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/Inter-VF.ttf",
+      "sha": "047c92f6e2212473dc436020afed689527076d44",
+      "mode": "100644",
+      "size": 876576
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/LICENSES.txt",
+      "sha": "67759a1974538d954c6dc41c3bd15f6043848ca5",
+      "mode": "100644",
+      "size": 40117
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/Lalezar-Regular.ttf",
+      "sha": "b4dfd64d62313abebd2e6a0fef81412ab231f045",
+      "mode": "100644",
+      "size": 290016
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/NotoKufiArabic-VF.ttf",
+      "sha": "9bb606f2ba004955109ea00a883cc23959b8d8e2",
+      "mode": "100644",
+      "size": 434204
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/ReadexPro-VF.ttf",
+      "sha": "563b89d182a98521152f7d5fc904bd646b058880",
+      "mode": "100644",
+      "size": 278544
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/Tajawal-Black.ttf",
+      "sha": "eed4f4f37391e7b4833ead4aeac5245c305c9225",
+      "mode": "100644",
+      "size": 59028
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/Tajawal-Bold.ttf",
+      "sha": "71e1488e90215abcc8aedc541d94a2bcbec574f3",
+      "mode": "100644",
+      "size": 59988
+    },
+    {
+      "path": "video-ad-editor/motion/fonts/Tajawal-Regular.ttf",
+      "sha": "d23d25b8b68db86d5b727d181c2008fd874216eb",
+      "mode": "100644",
+      "size": 60364
+    },
+    {
+      "path": "video-ad-editor/motion/kit3d.mjs",
+      "sha": "e35a9b8d33e5f92edbc489a4d93f288393a6b225",
+      "mode": "100644",
+      "size": 23578
+    },
+    {
+      "path": "video-ad-editor/motion/logo3d.html",
+      "sha": "a5e5b57143fd7f5c5d7b6ae89f94be3ab4d0ff93",
+      "mode": "100644",
+      "size": 7992
+    },
+    {
+      "path": "video-ad-editor/motion/moves.js",
+      "sha": "ed060ca10bc6121db4eff4dcf62bf88f771606c9",
+      "mode": "100644",
+      "size": 395358
+    },
+    {
+      "path": "video-ad-editor/motion/moves/CREDITS.md",
+      "sha": "41c8989aa2a183dc49581ce707939aed8964bfc2",
+      "mode": "100644",
+      "size": 17579
+    },
+    {
+      "path": "video-ad-editor/motion/moves/catalog.json",
+      "sha": "35318f3477242993fde4c320bad86064bb7dfa52",
+      "mode": "100644",
+      "size": 76918
+    },
+    {
+      "path": "video-ad-editor/motion/moves/index.html",
+      "sha": "4ef92992716270bc1ae42111642ff304ec80a311",
+      "mode": "100644",
+      "size": 8074
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/01.mp4",
+      "sha": "0c8c83e6c5a9fc819a2e4135a510f0b7b4f43f04",
+      "mode": "100644",
+      "size": 151694
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/02.mp4",
+      "sha": "f92ae2cea7b43a654095975ff9b166231429d4d4",
+      "mode": "100644",
+      "size": 79915
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/03.mp4",
+      "sha": "6192111e42a1adfdea4867acec04ceb11ac417fc",
+      "mode": "100644",
+      "size": 77862
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/04.mp4",
+      "sha": "52e7587b29e16e6d9f458a2140d5b56b6b90e53f",
+      "mode": "100644",
+      "size": 73363
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/05.mp4",
+      "sha": "de10f9b07ed8f550ce96e6517c50c96f65de56e4",
+      "mode": "100644",
+      "size": 70078
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/06.mp4",
+      "sha": "995d97da26174c99b60c75ad21b6e12eeff12999",
+      "mode": "100644",
+      "size": 158681
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/07.mp4",
+      "sha": "9a2ac431b4c803ebaa4c8bd9a20f38c669c924e6",
+      "mode": "100644",
+      "size": 82464
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/08.mp4",
+      "sha": "309df2c649d79412b442ada6849387cc11a67123",
+      "mode": "100644",
+      "size": 275963
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/09.mp4",
+      "sha": "7dbe427076066766edd69313efe25fb70435ef2f",
+      "mode": "100644",
+      "size": 154010
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/10.mp4",
+      "sha": "45e60cf72cc660f8f01dc9158806c09347a9d3c3",
+      "mode": "100644",
+      "size": 152085
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/100.mp4",
+      "sha": "eda7c859ec4f704786e535b4228e41167a3c42b0",
+      "mode": "100644",
+      "size": 301114
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/101.mp4",
+      "sha": "86cc953ae4699d8f835fbad1016b9a7323f01b50",
+      "mode": "100644",
+      "size": 212194
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/102.mp4",
+      "sha": "b81ceaf864fccea5f613dcfe0464765c2daedb5c",
+      "mode": "100644",
+      "size": 79374
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/103.mp4",
+      "sha": "c468733e43488fe62741de072ad6a3706bc008d7",
+      "mode": "100644",
+      "size": 267788
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/104.mp4",
+      "sha": "082f214b186635b4462b7b1a2e9f0002af1336fa",
+      "mode": "100644",
+      "size": 347980
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/105.mp4",
+      "sha": "131ae1556bdb15b0d716cc9d3803ccd7872c1442",
+      "mode": "100644",
+      "size": 53935
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/106.mp4",
+      "sha": "521352afdd588bc94939fe5fcffc3af969fa6c73",
+      "mode": "100644",
+      "size": 230761
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/107.mp4",
+      "sha": "f7696a2a32dc9db1e7297273e04c059278862021",
+      "mode": "100644",
+      "size": 216574
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/108.mp4",
+      "sha": "6676e8b8bbedbb97cc4a966a1a4c79981e97aa14",
+      "mode": "100644",
+      "size": 249188
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/109.mp4",
+      "sha": "51e1c5da4b23a47f48eb5ab39b9c03b9e984797e",
+      "mode": "100644",
+      "size": 233544
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/11.mp4",
+      "sha": "ac4bf18acca27ea2bbee07d1ff6ef59d622e6f1c",
+      "mode": "100644",
+      "size": 231767
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/110.mp4",
+      "sha": "cad8b9e1a5061c768b6922fcc8e38d6a609e9395",
+      "mode": "100644",
+      "size": 190425
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/111.mp4",
+      "sha": "8af961ac95bc5838a52a32a40080a216335d239b",
+      "mode": "100644",
+      "size": 314782
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/112.mp4",
+      "sha": "ac5fca74510094ebfa8bf5a58a3efe4df4274514",
+      "mode": "100644",
+      "size": 244057
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/12.mp4",
+      "sha": "eb9a320379a2383582812608eeb56a77c6975ec7",
+      "mode": "100644",
+      "size": 200960
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/13.mp4",
+      "sha": "60e0521032173b41af6cdbc433fcbd21ad03882b",
+      "mode": "100644",
+      "size": 228434
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/14.mp4",
+      "sha": "6f13307b34b07eca377c83051b597f28d3157d2e",
+      "mode": "100644",
+      "size": 162173
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/15.mp4",
+      "sha": "fc8fec01d803a2839286d28892d7b55a9bc08e41",
+      "mode": "100644",
+      "size": 185139
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/16.mp4",
+      "sha": "c9fd82b559af4bfc8a97b123890884b765e50b42",
+      "mode": "100644",
+      "size": 56907
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/17.mp4",
+      "sha": "a75293349fe0819979434cdc09e0e1c69f6ee25a",
+      "mode": "100644",
+      "size": 89286
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/18.mp4",
+      "sha": "b21e29fb0a8d49c1d8772319a23f03d2548d4829",
+      "mode": "100644",
+      "size": 162656
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/19.mp4",
+      "sha": "38178d4ce36fbc9f1085c0b4528ef97a867eeb54",
+      "mode": "100644",
+      "size": 222031
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/20.mp4",
+      "sha": "b499311e9b1173d81cfe87cdf608c3126c633edf",
+      "mode": "100644",
+      "size": 90567
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/21.mp4",
+      "sha": "737dbda3ec131c8f6215ca0f8c9f5a411993f910",
+      "mode": "100644",
+      "size": 34263
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/22.mp4",
+      "sha": "7e7a5fd830b33de2eae61ebaf37d903d8dce23cd",
+      "mode": "100644",
+      "size": 59828
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/23.mp4",
+      "sha": "6bdd143074b356c5d91edafdc634fdfede0b9db5",
+      "mode": "100644",
+      "size": 138981
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/24.mp4",
+      "sha": "190346d86abe29b120623c330d3c843204e219bd",
+      "mode": "100644",
+      "size": 204083
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/25.mp4",
+      "sha": "6a108161aea92892d7b725e2197b6dcc43597395",
+      "mode": "100644",
+      "size": 211122
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/26.mp4",
+      "sha": "ac68d421a6d83afb9f48f5a1df26d5e8bada53ab",
+      "mode": "100644",
+      "size": 88916
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/27.mp4",
+      "sha": "c5f154f20c6cc1a886f35faf935d7792edcdea0a",
+      "mode": "100644",
+      "size": 118654
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/28.mp4",
+      "sha": "b3fc99846b5abf76bae3a7b426398bfe55b70b21",
+      "mode": "100644",
+      "size": 154974
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/29.mp4",
+      "sha": "5af728be51f7623bd22ecc68476f661a29a4318f",
+      "mode": "100644",
+      "size": 183898
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/30.mp4",
+      "sha": "2a69593e054dd5a79487c67163294a3ff38a609c",
+      "mode": "100644",
+      "size": 458931
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/31.mp4",
+      "sha": "1cdbc2e2fc108b421e9322a88586cf0e0d335456",
+      "mode": "100644",
+      "size": 284229
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/32.mp4",
+      "sha": "2d9eced6f845b57f861b3787ae0ee91b72263a70",
+      "mode": "100644",
+      "size": 344185
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/33.mp4",
+      "sha": "508b3e9bd864db8517f3b546afd2e413f697a898",
+      "mode": "100644",
+      "size": 188182
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/34.mp4",
+      "sha": "030e5275dc6e9c1c5aca6bc7943727cbd3041423",
+      "mode": "100644",
+      "size": 178195
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/35.mp4",
+      "sha": "576dc460c47cf2af073036cec7dc7cd435c5614c",
+      "mode": "100644",
+      "size": 146526
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/36.mp4",
+      "sha": "0698877b0ae65887b35f53885180aa4793f6005e",
+      "mode": "100644",
+      "size": 196054
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/37.mp4",
+      "sha": "6d915d773a3e3097d9befdec70cf5171196afa52",
+      "mode": "100644",
+      "size": 400928
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/38.mp4",
+      "sha": "356ab61917420470e0fa3bc221d35edf4c0046fb",
+      "mode": "100644",
+      "size": 65536
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/39.mp4",
+      "sha": "a25524983eccc6d634554af61830830adf040dd4",
+      "mode": "100644",
+      "size": 94169
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/40.mp4",
+      "sha": "a3974f66cab78855ae79d193a3f10d6a9150bc3b",
+      "mode": "100644",
+      "size": 89211
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/41.mp4",
+      "sha": "612fd0b26caa104d776c26a435107fb9c2d49879",
+      "mode": "100644",
+      "size": 44253
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/42.mp4",
+      "sha": "4ccae53a799c30a09cd89bc3a5efe45b8566e1d3",
+      "mode": "100644",
+      "size": 77795
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/43.mp4",
+      "sha": "d5da74befea70bedffe025b75bbfd6ef22bb6275",
+      "mode": "100644",
+      "size": 184630
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/44.mp4",
+      "sha": "f64e12273e906eb4f5e37ededbca8ab1312b161d",
+      "mode": "100644",
+      "size": 119697
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/45.mp4",
+      "sha": "c13a9164e478b93414c6afe2c8ab6b1563770211",
+      "mode": "100644",
+      "size": 108067
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/46.mp4",
+      "sha": "1e9a0886ecc53f4b58827377e9f65dc96e4b9919",
+      "mode": "100644",
+      "size": 158521
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/47.mp4",
+      "sha": "4e7a47a930bfa29213d11a68f38cbbce2bf4ba0e",
+      "mode": "100644",
+      "size": 124594
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/48.mp4",
+      "sha": "243d2ac65a210074d48023c4daf1d250e365f74d",
+      "mode": "100644",
+      "size": 248841
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/49.mp4",
+      "sha": "548c3a718a7f0ef7be45a64f9a145b0abf8237f4",
+      "mode": "100644",
+      "size": 90145
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/50.mp4",
+      "sha": "295793507edfb404c2625ae77ca942f65603d380",
+      "mode": "100644",
+      "size": 81308
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/51.mp4",
+      "sha": "c3f1318a421ccc5cb04e98e844ef916c820d1db3",
+      "mode": "100644",
+      "size": 189305
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/52.mp4",
+      "sha": "6042244c9bacc13fadd907de21c734e6c2c1f9c6",
+      "mode": "100644",
+      "size": 138508
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/53.mp4",
+      "sha": "122e68911ea9361fe1f87deefb77d9e0f68b7c3a",
+      "mode": "100644",
+      "size": 96702
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/54.mp4",
+      "sha": "e60c76257c0d7e068b39c5c99ebc2b79678a937b",
+      "mode": "100644",
+      "size": 71662
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/55.mp4",
+      "sha": "5330571132e569a9a29f70191e2c62232b96b1f4",
+      "mode": "100644",
+      "size": 154781
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/56.mp4",
+      "sha": "231eed7ccbbf02f0deec73508634568d4779034b",
+      "mode": "100644",
+      "size": 86415
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/57.mp4",
+      "sha": "4cab3d484a473f91010b45cba17efcce745bd972",
+      "mode": "100644",
+      "size": 132488
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/58.mp4",
+      "sha": "843cbd56fa0f8efa6157a2de40c06fd28bd549f6",
+      "mode": "100644",
+      "size": 67744
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/59.mp4",
+      "sha": "79c95e62739dc27415f9535520870df384123863",
+      "mode": "100644",
+      "size": 92929
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/60.mp4",
+      "sha": "2c27fe327f2aef13ff72a558cfc5da50f3709746",
+      "mode": "100644",
+      "size": 266416
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/61.mp4",
+      "sha": "92b0958327e3b761607d4b2790435530dbebc412",
+      "mode": "100644",
+      "size": 295757
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/62.mp4",
+      "sha": "c5f3b6538e372c37db3f574b43c8115d39b1048f",
+      "mode": "100644",
+      "size": 28613
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/63.mp4",
+      "sha": "2bfbff52ee3e20db9aae253fd3c9f806de43e3b4",
+      "mode": "100644",
+      "size": 25847
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/64.mp4",
+      "sha": "55056a6be0f0dd31dcec4b7579416c2a57448e9a",
+      "mode": "100644",
+      "size": 75547
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/65.mp4",
+      "sha": "02b8be28e204ddb4ddc7bcafdd13336b47e671e1",
+      "mode": "100644",
+      "size": 97605
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/66.mp4",
+      "sha": "cf1ed980650c45384b8fd095354bcf3b43cb2bb9",
+      "mode": "100644",
+      "size": 36304
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/67.mp4",
+      "sha": "a6c581c0ada2b60c296179b2732b39fa569dec81",
+      "mode": "100644",
+      "size": 54953
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/68.mp4",
+      "sha": "d24effe552db1a7f8737ec6a5acacf1ac1a5d59b",
+      "mode": "100644",
+      "size": 64831
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/69.mp4",
+      "sha": "30ca0e23fae8baa86bf4cdeb8a42222dc29ce20f",
+      "mode": "100644",
+      "size": 43782
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/70.mp4",
+      "sha": "47e65f5e31d5c4a5d9e18f713db57d59a1020f4b",
+      "mode": "100644",
+      "size": 135369
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/71.mp4",
+      "sha": "7c8b17b2e65a720c20f3d9bcbd223e1ab61c339f",
+      "mode": "100644",
+      "size": 86566
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/72.mp4",
+      "sha": "cd7385db9c044babb8fb001eafbc5ce9d35365e2",
+      "mode": "100644",
+      "size": 68040
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/73.mp4",
+      "sha": "81951d63518471cd6704de046b1a3dd965fb2483",
+      "mode": "100644",
+      "size": 33438
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/74.mp4",
+      "sha": "a0e8d21bc130a06f6ccc9f3c1f886b43c0a0027b",
+      "mode": "100644",
+      "size": 306564
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/75.mp4",
+      "sha": "e33e32ef2a989caeafd59681beb80c2d3d420456",
+      "mode": "100644",
+      "size": 65178
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/76.mp4",
+      "sha": "e58a772e21eb19c54f307021882343731983f5b8",
+      "mode": "100644",
+      "size": 113897
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/77.mp4",
+      "sha": "d413360720ca0c46bfe11b60711d79a5e4459ab2",
+      "mode": "100644",
+      "size": 69181
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/78.mp4",
+      "sha": "e92684e81f3e7b5f9a5cabb07797c8485939ad9d",
+      "mode": "100644",
+      "size": 39783
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/79.mp4",
+      "sha": "5ea9f5f99979d341c5fb6845819c308becd50c12",
+      "mode": "100644",
+      "size": 171858
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/80.mp4",
+      "sha": "766df4c77d4df611f45ca3c9e6b8d50a15a67682",
+      "mode": "100644",
+      "size": 31398
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/81.mp4",
+      "sha": "04714283207e4942c8ce664044eb0c34368b2194",
+      "mode": "100644",
+      "size": 33011
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/82.mp4",
+      "sha": "50c8c26d7d041d9fc78508f776360b604215c7ff",
+      "mode": "100644",
+      "size": 343749
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/83.mp4",
+      "sha": "3eaf2a362563d41f208792e5f3421ffb2dab67e1",
+      "mode": "100644",
+      "size": 28581
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/84.mp4",
+      "sha": "f7ebe3a0d3d0f77e228325bbfee4c3484788efb4",
+      "mode": "100644",
+      "size": 112409
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/85.mp4",
+      "sha": "d08646545d4726e2272b2931c5d62d2dfbf60bce",
+      "mode": "100644",
+      "size": 58167
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/86.mp4",
+      "sha": "458b5a7b1c996f403319798be568e350951087d6",
+      "mode": "100644",
+      "size": 41758
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/87.mp4",
+      "sha": "faf7922f025f8432fa40409abb77e587b584a181",
+      "mode": "100644",
+      "size": 41239
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/88.mp4",
+      "sha": "874d300c05a6dc204ebf6d43079aaa7e44dc7707",
+      "mode": "100644",
+      "size": 233673
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/89.mp4",
+      "sha": "ecf7ed26ef3f7fd7289978750c8e9d26eb322d60",
+      "mode": "100644",
+      "size": 336615
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/90.mp4",
+      "sha": "486163d781f3d672c8800699209ee9a835f0be5f",
+      "mode": "100644",
+      "size": 241402
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/91.mp4",
+      "sha": "a69457ba9e209e2e5051c5e4231833e2f6c8002c",
+      "mode": "100644",
+      "size": 319310
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/92.mp4",
+      "sha": "8be5b92bca4dedccf1489e6f01064e7dbf2b7477",
+      "mode": "100644",
+      "size": 243277
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/93.mp4",
+      "sha": "ff8fd64d4e399e4e3fb351ce8132b14dbf5a681c",
+      "mode": "100644",
+      "size": 160282
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/94.mp4",
+      "sha": "589f68e0de1d4b3be40018d2fef83f8f8a11ffb5",
+      "mode": "100644",
+      "size": 112558
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/95.mp4",
+      "sha": "31b9c2d7087236153bfca09907370214097f6d80",
+      "mode": "100644",
+      "size": 404945
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/96.mp4",
+      "sha": "9d90eea35b08be2494d10f5007c9bc3f35ee40c3",
+      "mode": "100644",
+      "size": 81390
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/97.mp4",
+      "sha": "b727f607f7612dbd881dfa0a0f6306cfcc4762ab",
+      "mode": "100644",
+      "size": 289164
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/98.mp4",
+      "sha": "2471362ef0e4c10f9198d5008132a0711f5a4de8",
+      "mode": "100644",
+      "size": 75750
+    },
+    {
+      "path": "video-ad-editor/motion/moves/previews/99.mp4",
+      "sha": "0794159221050cdeefded5b8cb399597e193c733",
+      "mode": "100644",
+      "size": 187627
+    },
+    {
+      "path": "video-ad-editor/motion/render.js",
+      "sha": "9620919b7041d50f758fbd552db5a9045ad1b1ca",
+      "mode": "100644",
+      "size": 12897
+    },
+    {
+      "path": "video-ad-editor/motion/styles.js",
+      "sha": "5fcdbd0639f2b14dfaeca048aec9b47c832cfb77",
+      "mode": "100644",
+      "size": 69216
+    },
+    {
+      "path": "video-ad-editor/motion/styles/catalog.json",
+      "sha": "bde3222354faf3532936789e9d53bb3adb9f83c6",
+      "mode": "100644",
+      "size": 10915
+    },
+    {
+      "path": "video-ad-editor/motion/styles/index.html",
+      "sha": "f6a310e986f10631174672d24a76695f3daf80f5",
+      "mode": "100644",
+      "size": 17349
+    },
+    {
+      "path": "video-ad-editor/motion/timeline.py",
+      "sha": "160a56c56c4c742ca00b5aa2b6a6dee2658ee88f",
+      "mode": "100644",
+      "size": 8694
+    },
+    {
+      "path": "video-ad-editor/motion/vendor.js",
+      "sha": "07ff48fbef6336207ba76fe0b868d1cd19f04e57",
+      "mode": "100644",
+      "size": 1240
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/rapier/LICENSE",
+      "sha": "e579674df63f86fde1903c3295a7125d15d83826",
+      "mode": "100644",
+      "size": 11343
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/rapier/README.txt",
+      "sha": "fe8e71bd1f8b22f160a72bceb933049f25daf16a",
+      "mode": "100644",
+      "size": 168
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/rapier/rapier2d.mjs",
+      "sha": "5228d828837b4f175b79b9c283253cf7716c89e5",
+      "mode": "100644",
+      "size": 3409827
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/LICENSE",
+      "sha": "8ada2a5f982916b0ba4b7a0aa7de347587e745d7",
+      "mode": "100644",
+      "size": 1081
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/build/three.core.js",
+      "sha": "0a1d6cb9ef3cabc97a50bd02394c85e8d1c513c2",
+      "mode": "100644",
+      "size": 1458113
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/build/three.module.js",
+      "sha": "c52087acfabae80efabb8cc05e3a1d96e35a1426",
+      "mode": "100644",
+      "size": 662772
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/environments/RoomEnvironment.js",
+      "sha": "49867cd77eadd9c50aefc16c87e4411fc4f685f6",
+      "mode": "100644",
+      "size": 4960
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "sha": "038370c48e7cbcb6749cbf7121372d8c39020a60",
+      "mode": "100644",
+      "size": 6470
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/geometries/TextGeometry.js",
+      "sha": "d440237a3bb276a546d071b51f3b3ce2291d1a51",
+      "mode": "100644",
+      "size": 3312
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/loaders/FontLoader.js",
+      "sha": "a47d0b7545587a78263fc36f4140c59b0aed5c50",
+      "mode": "100644",
+      "size": 5292
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+      "sha": "cd95b20593264ba8b503f8152484c456be64b1af",
+      "mode": "100644",
+      "size": 117570
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/loaders/SVGLoader.js",
+      "sha": "8aaaf909e099176e929f58f49ec5ac58f27ede2a",
+      "mode": "100644",
+      "size": 76850
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/AfterimagePass.js",
+      "sha": "a4900c0d9f0675b88bda12fd83ac17eaabfc6ac1",
+      "mode": "100644",
+      "size": 4388
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+      "sha": "a16d97eabad3998f6a688f1d44a27f4135a2628c",
+      "mode": "100644",
+      "size": 8501
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/FXAAPass.js",
+      "sha": "50c5287610ca5dc0b7f097caf86064015385dbe9",
+      "mode": "100644",
+      "size": 738
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+      "sha": "3a2afff8cf261faa6972d87c4843580901eac7ad",
+      "mode": "100644",
+      "size": 4694
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+      "sha": "1366c6e1906e22cb556d24ae58bcf9efc24cca33",
+      "mode": "100644",
+      "size": 4184
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/Pass.js",
+      "sha": "50acb4784ee0d67f34f5efcb574b55d0b083c81b",
+      "mode": "100644",
+      "size": 4218
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+      "sha": "e8428a1c7ef849f69cd5c6d576b003520955ba81",
+      "mode": "100644",
+      "size": 4280
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+      "sha": "ce72fcf13ec3daff78b940fe2bfc78def01729e8",
+      "mode": "100644",
+      "size": 3228
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+      "sha": "05b3f63c1004fe7ac819eac7a98cfae2ae0c49b1",
+      "mode": "100644",
+      "size": 15397
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/shaders/AfterimageShader.js",
+      "sha": "feea31b7e44252c05ddbf5fddc3f64f44b743877",
+      "mode": "100644",
+      "size": 1048
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/shaders/CopyShader.js",
+      "sha": "6deb24849e1dd080f35af75728d29028920f1fb3",
+      "mode": "100644",
+      "size": 729
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/shaders/FXAAShader.js",
+      "sha": "7181751daf5275f580c0f240e38dd925c717417c",
+      "mode": "100644",
+      "size": 6815
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+      "sha": "16ff4e69f7cf741409060477770d4c91e62a944a",
+      "mode": "100644",
+      "size": 1291
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/shaders/OutputShader.js",
+      "sha": "5f257829fe655f74252d67585e1d63e035c05b67",
+      "mode": "100644",
+      "size": 1876
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/shaders/RGBShiftShader.js",
+      "sha": "acbe4413cb1cbb088459ddca70bafe2790a7e49c",
+      "mode": "100644",
+      "size": 1288
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/shaders/VignetteShader.js",
+      "sha": "3ac5845ac21861413c9b5189072f9e1ecf3352b9",
+      "mode": "100644",
+      "size": 1049
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "sha": "a167e11b0558954a00960dc3cad00ead6476fbe7",
+      "mode": "100644",
+      "size": 37712
+    },
+    {
+      "path": "video-ad-editor/motion/vendor/three/examples/jsm/utils/SkeletonUtils.js",
+      "sha": "836c2e2bf2be3c5c5fd6b65ed260f84b3d589258",
+      "mode": "100644",
+      "size": 11535
+    },
+    {
+      "path": "video-ad-editor/motion/voice.py",
+      "sha": "42976d274a24b885d1bb0318f6b69e1728ba22a0",
+      "mode": "100644",
+      "size": 19498
+    },
+    {
+      "path": "video-ad-editor/onboarding/index.html",
+      "sha": "e93c58074ef80f380283cde8168857a67f23fd28",
+      "mode": "100644",
+      "size": 53012
+    },
+    {
+      "path": "video-ad-editor/package-lock.json",
+      "sha": "cedf40467e1af8c93d77becd8d4713b35b8566f6",
+      "mode": "100644",
+      "size": 11512
+    },
+    {
+      "path": "video-ad-editor/package.json",
+      "sha": "1bad2c737d5e2677e0460c9e7ab426e47621d218",
+      "mode": "100644",
+      "size": 61
+    },
+    {
+      "path": "video-ad-editor/references/ad-rhythm.md",
+      "sha": "c8cfe6e7faf1632cc0b111b6360eec58866d3b36",
+      "mode": "100644",
+      "size": 8345
+    },
+    {
+      "path": "video-ad-editor/references/any-environment.md",
+      "sha": "8d1ead290b8abbe0ebf4e150b4823f8b7ff080e7",
+      "mode": "100644",
+      "size": 5196
+    },
+    {
+      "path": "video-ad-editor/references/audio-enhance.md",
+      "sha": "5a324976e0b6db4605f04526760dd254bdade1cb",
+      "mode": "100644",
+      "size": 2649
+    },
+    {
+      "path": "video-ad-editor/references/backdrop.md",
+      "sha": "2d491faaec6e1f4f09615335baa94345dcfe7d71",
+      "mode": "100644",
+      "size": 1388
+    },
+    {
+      "path": "video-ad-editor/references/beat-fx.md",
+      "sha": "92505ab6dba1b3038ca52c994e44859387a10bdf",
+      "mode": "100644",
+      "size": 15855
+    },
+    {
+      "path": "video-ad-editor/references/capcut.md",
+      "sha": "fa613112a9741fe1023f642c07251d20185840e8",
+      "mode": "100644",
+      "size": 9133
+    },
+    {
+      "path": "video-ad-editor/references/collage.md",
+      "sha": "6d74ff5772dcb035f16c956be694bf520b2ad62a",
+      "mode": "100644",
+      "size": 3821
+    },
+    {
+      "path": "video-ad-editor/references/cut-styles.md",
+      "sha": "533111989bdb2d76c8d292f59bb86b0281f93619",
+      "mode": "100644",
+      "size": 17261
+    },
+    {
+      "path": "video-ad-editor/references/depth.md",
+      "sha": "26f676204188a0c1a3497c0eee037c83efd719eb",
+      "mode": "100644",
+      "size": 13815
+    },
+    {
+      "path": "video-ad-editor/references/devices-3d.md",
+      "sha": "6b89f3bc4076aa6cd3c8ea875a674020ec40f606",
+      "mode": "100644",
+      "size": 9954
+    },
+    {
+      "path": "video-ad-editor/references/examples.md",
+      "sha": "f7ac3f1b770a5647ac715da7c206321670eb2433",
+      "mode": "100644",
+      "size": 12927
+    },
+    {
+      "path": "video-ad-editor/references/explainer-and-pace.md",
+      "sha": "06e1ba34ebd873267480c8a11037c19cb7dd0360",
+      "mode": "100644",
+      "size": 2074
+    },
+    {
+      "path": "video-ad-editor/references/film.md",
+      "sha": "a221d2c598992e78d071645fb4b94918d8bd5292",
+      "mode": "100644",
+      "size": 9612
+    },
+    {
+      "path": "video-ad-editor/references/find-shots.md",
+      "sha": "17dea56920c3e16385da9e823fe8a3615672cb3b",
+      "mode": "100644",
+      "size": 2413
+    },
+    {
+      "path": "video-ad-editor/references/gen-scenes.md",
+      "sha": "9325f22ba0bbd685d94373475b6fbe71d7665f10",
+      "mode": "100644",
+      "size": 6682
+    },
+    {
+      "path": "video-ad-editor/references/keyword-automation.md",
+      "sha": "35a400452763636e48e2677457b0476307c85504",
+      "mode": "100644",
+      "size": 2906
+    },
+    {
+      "path": "video-ad-editor/references/landscape.md",
+      "sha": "dafb98a0249464209aa6c8fa05c53925d26ccf5f",
+      "mode": "100644",
+      "size": 7107
+    },
+    {
+      "path": "video-ad-editor/references/machine-explainer.md",
+      "sha": "dc71afe348239442c95a5bae148024cb06caf823",
+      "mode": "100644",
+      "size": 6436
+    },
+    {
+      "path": "video-ad-editor/references/montage.md",
+      "sha": "0b16768e6e32c1a20d6619ba35a6ddc09967d3b4",
+      "mode": "100644",
+      "size": 5880
+    },
+    {
+      "path": "video-ad-editor/references/motion-kit.md",
+      "sha": "92ad1311f679be1fd50446395d8b5f50d5798f00",
+      "mode": "100644",
+      "size": 10058
+    },
+    {
+      "path": "video-ad-editor/references/motion-mode.md",
+      "sha": "4a156486bcfb96ff4c8d1f8ad3ff8facf46aa60f",
+      "mode": "100644",
+      "size": 4870
+    },
+    {
+      "path": "video-ad-editor/references/motion-rules.md",
+      "sha": "41f6b8b1822b7b6a19d7ecba01b7663d8036ca6c",
+      "mode": "100644",
+      "size": 6696
+    },
+    {
+      "path": "video-ad-editor/references/moves.md",
+      "sha": "ae4ceedad32cd0f1e844329174697bf381070810",
+      "mode": "100644",
+      "size": 63775
+    },
+    {
+      "path": "video-ad-editor/references/onboarding.md",
+      "sha": "a6683d903e695b7e1d1cdcde57dacce1a7cf34b1",
+      "mode": "100644",
+      "size": 15763
+    },
+    {
+      "path": "video-ad-editor/references/one-take.md",
+      "sha": "a57da1e34ef27e49053156dfc45f8158c7b8d9dc",
+      "mode": "100644",
+      "size": 7189
+    },
+    {
+      "path": "video-ad-editor/references/phone-cloud-playbook.md",
+      "sha": "67c0185513b0d855f9f01e84edcbfc2780ed1796",
+      "mode": "100644",
+      "size": 27098
+    },
+    {
+      "path": "video-ad-editor/references/place-text.md",
+      "sha": "d848f5b27f0ee9485f58afea030f28f53c788043",
+      "mode": "100644",
+      "size": 8552
+    },
+    {
+      "path": "video-ad-editor/references/podcast-hook.md",
+      "sha": "62fe3e3d23cf21223bbfddfa1ae46e97d4935560",
+      "mode": "100644",
+      "size": 10265
+    },
+    {
+      "path": "video-ad-editor/references/podcast-upgrades.md",
+      "sha": "c7a9851f8da387cad5827f2e649408aaec3468e8",
+      "mode": "100644",
+      "size": 10066
+    },
+    {
+      "path": "video-ad-editor/references/podcast.md",
+      "sha": "c75da599fd9c0d843689931ed1686dfab8ae3e3a",
+      "mode": "100644",
+      "size": 7526
+    },
+    {
+      "path": "video-ad-editor/references/pro-editor.md",
+      "sha": "add00694acb4585aab0081693a0d295e1bd4c224",
+      "mode": "100644",
+      "size": 8212
+    },
+    {
+      "path": "video-ad-editor/references/remotion.md",
+      "sha": "ac7148ca9f85c3e3c4c797f5681b59952cb35eff",
+      "mode": "100644",
+      "size": 2133
+    },
+    {
+      "path": "video-ad-editor/references/review-page.md",
+      "sha": "3de6ca23acf45b993885b17cdbaa80d4e72f5748",
+      "mode": "100644",
+      "size": 7091
+    },
+    {
+      "path": "video-ad-editor/references/review-video.md",
+      "sha": "7c67fc5f50a62bcc7c876d8968f9f1d809a22a4b",
+      "mode": "100644",
+      "size": 7193
+    },
+    {
+      "path": "video-ad-editor/references/scenes.md",
+      "sha": "5f901074a6cf93a2d104e643cd07a0b15cd57378",
+      "mode": "100644",
+      "size": 8333
+    },
+    {
+      "path": "video-ad-editor/references/screen-recording.md",
+      "sha": "992e77296ac696f4542b6cfe26330654ac21d0f7",
+      "mode": "100644",
+      "size": 4699
+    },
+    {
+      "path": "video-ad-editor/references/script-map.md",
+      "sha": "ba7a06c4abba98d4e2fa0e62f71e0e91a9b6edd9",
+      "mode": "100644",
+      "size": 13011
+    },
+    {
+      "path": "video-ad-editor/references/start.md",
+      "sha": "f41b7115fbce15d12b34d426ef668293d41ef88e",
+      "mode": "100644",
+      "size": 11764
+    },
+    {
+      "path": "video-ad-editor/references/studio.md",
+      "sha": "fee09403bebf6823b45332c5305cb94dad4798ab",
+      "mode": "100644",
+      "size": 2828
+    },
+    {
+      "path": "video-ad-editor/references/styles.md",
+      "sha": "3aec69143cd7a295f93b77714299ae7f70bbe9e7",
+      "mode": "100644",
+      "size": 14834
+    },
+    {
+      "path": "video-ad-editor/references/talking-avatar.md",
+      "sha": "3a8770ed2093fdc2411ad1ec81cbdc9c98c7166f",
+      "mode": "100644",
+      "size": 5326
+    },
+    {
+      "path": "video-ad-editor/references/thumbnails.md",
+      "sha": "2269d07110a938436be01c752d4dbb047dae7d3d",
+      "mode": "100644",
+      "size": 6569
+    },
+    {
+      "path": "video-ad-editor/references/web-app-explainer.md",
+      "sha": "71d7c336dfc0777afc649410a4205a6c5e5c8c64",
+      "mode": "100644",
+      "size": 9197
+    },
+    {
+      "path": "video-ad-editor/references/windows.md",
+      "sha": "ba8ffc221108828c983ee86c69bf14935281805a",
+      "mode": "100644",
+      "size": 1873
+    },
+    {
+      "path": "video-ad-editor/references/word-fx.md",
+      "sha": "6a6520f8f7d04068d06ecfb5e1b6005db5d604e9",
+      "mode": "100644",
+      "size": 8590
+    },
+    {
+      "path": "video-ad-editor/scripts/00_onboard.py",
+      "sha": "0410c948e882bb95ca0664637d1cceb1dd34f873",
+      "mode": "100644",
+      "size": 27595
+    },
+    {
+      "path": "video-ad-editor/scripts/00_setup.sh",
+      "sha": "ac5fd2811e555ef2711f55ccee1987ea2226d5c8",
+      "mode": "100755",
+      "size": 12850
+    },
+    {
+      "path": "video-ad-editor/scripts/00_theme_refs.py",
+      "sha": "0302e25bc1c551d550dc38546b8f2184f141aaad",
+      "mode": "100644",
+      "size": 6203
+    },
+    {
+      "path": "video-ad-editor/scripts/01_cut_plan.py",
+      "sha": "8f2a5d3a19750f9f922cc82039c20b583bb618f1",
+      "mode": "100644",
+      "size": 2424
+    },
+    {
+      "path": "video-ad-editor/scripts/02_captions.py",
+      "sha": "6946b7b074df6b16554ec85b8e3754928dd03b79",
+      "mode": "100644",
+      "size": 10742
+    },
+    {
+      "path": "video-ad-editor/scripts/02a_whisper_check.py",
+      "sha": "ad1d5f4c020ca5bf256a63f194628c5df15ea037",
+      "mode": "100644",
+      "size": 7678
+    },
+    {
+      "path": "video-ad-editor/scripts/02b_enhance_audio.sh",
+      "sha": "772390e9efb1c64c33fb697ac032ac3979286b78",
+      "mode": "100755",
+      "size": 2308
+    },
+    {
+      "path": "video-ad-editor/scripts/02c_denoise.py",
+      "sha": "16dd88c0c86bceb3cfdc3c2beec7bf26a74c452e",
+      "mode": "100644",
+      "size": 6889
+    },
+    {
+      "path": "video-ad-editor/scripts/03_cut_zoom.py",
+      "sha": "cbaccc8020f8d8c31cf8a29ed96175076d11221e",
+      "mode": "100644",
+      "size": 13217
+    },
+    {
+      "path": "video-ad-editor/scripts/04_render_frames.js",
+      "sha": "304f98ff80eeb434f676090ce4c2cf7df1cc501e",
+      "mode": "100644",
+      "size": 16608
+    },
+    {
+      "path": "video-ad-editor/scripts/04b_remotion.sh",
+      "sha": "92e1852dccc8d9cfbf3b37a12ac5985f2d537558",
+      "mode": "100755",
+      "size": 4566
+    },
+    {
+      "path": "video-ad-editor/scripts/05_sfx.py",
+      "sha": "56c2d12cff6e1ff73492afdaefc0b483c175a9bb",
+      "mode": "100644",
+      "size": 12830
+    },
+    {
+      "path": "video-ad-editor/scripts/06_encode.sh",
+      "sha": "226ba5a0cdd2f8f0bef292433b66884afe32c037",
+      "mode": "100755",
+      "size": 3193
+    },
+    {
+      "path": "video-ad-editor/scripts/06b_master.sh",
+      "sha": "ba6daa5c835ecbcd6e37e9f3541d7c663655f0f3",
+      "mode": "100755",
+      "size": 4354
+    },
+    {
+      "path": "video-ad-editor/scripts/06c_loudfix.sh",
+      "sha": "49ddcbea924bcd447243cffb5924d645572cc980",
+      "mode": "100755",
+      "size": 1394
+    },
+    {
+      "path": "video-ad-editor/scripts/07_contact_sheet.sh",
+      "sha": "2a77c414cd63926427f243b1099cc9560d28bcff",
+      "mode": "100755",
+      "size": 3379
+    },
+    {
+      "path": "video-ad-editor/scripts/08_safe_check.js",
+      "sha": "b56ccf2df5ff4e496b2df985461484e5ccdb9a3a",
+      "mode": "100644",
+      "size": 25397
+    },
+    {
+      "path": "video-ad-editor/scripts/09_srt.py",
+      "sha": "c234d90f449c083bac1c4930d5507db301fa76fa",
+      "mode": "100644",
+      "size": 2722
+    },
+    {
+      "path": "video-ad-editor/scripts/10_script_edit.py",
+      "sha": "13a2d778f0e2d3dbb0d3eebf42d6dbcfaa21618e",
+      "mode": "100644",
+      "size": 50383
+    },
+    {
+      "path": "video-ad-editor/scripts/11_behind_text.js",
+      "sha": "f6b992fc6b577cf384af86996bd9fb5d0a086f82",
+      "mode": "100644",
+      "size": 17783
+    },
+    {
+      "path": "video-ad-editor/scripts/12_montage.py",
+      "sha": "188c99af6d05c7e49010cb44a685b1e4ecfc4547",
+      "mode": "100644",
+      "size": 30965
+    },
+    {
+      "path": "video-ad-editor/scripts/13_assets.py",
+      "sha": "7f02f4eb856e6f9b5856911e0d3be3116fc13067",
+      "mode": "100644",
+      "size": 3367
+    },
+    {
+      "path": "video-ad-editor/scripts/13_collage.js",
+      "sha": "de7a0ea3fcba10f8df297432e258ab38b0cc5727",
+      "mode": "100644",
+      "size": 7449
+    },
+    {
+      "path": "video-ad-editor/scripts/13_collage_sfx.py",
+      "sha": "0818447b7273c95c9089887e8007bcdba165d16d",
+      "mode": "100644",
+      "size": 2352
+    },
+    {
+      "path": "video-ad-editor/scripts/14_backdrop.py",
+      "sha": "9102545a11ce14b36ef06fb8695760fa4d59a2b9",
+      "mode": "100644",
+      "size": 3373
+    },
+    {
+      "path": "video-ad-editor/scripts/15_podcast.py",
+      "sha": "c462c2bb94a595bca30114a3f1820e48e3ce71c0",
+      "mode": "100644",
+      "size": 32168
+    },
+    {
+      "path": "video-ad-editor/scripts/16_render_pod.js",
+      "sha": "84c4e0c1e7001d1be2b0b5360f705937905a121a",
+      "mode": "100644",
+      "size": 4673
+    },
+    {
+      "path": "video-ad-editor/scripts/17_gen_scenes.py",
+      "sha": "2bbc4306380012f53368702ac5053c23358d4b66",
+      "mode": "100755",
+      "size": 14909
+    },
+    {
+      "path": "video-ad-editor/scripts/18_long_transcribe.py",
+      "sha": "4d62114856ede92bd667a123b526834aceaa8eff",
+      "mode": "100644",
+      "size": 3676
+    },
+    {
+      "path": "video-ad-editor/scripts/19_seam_check.py",
+      "sha": "710533b3d0173de653dfb93ebe379d58c598e34b",
+      "mode": "100644",
+      "size": 23454
+    },
+    {
+      "path": "video-ad-editor/scripts/20_episode_cuts.py",
+      "sha": "26ab6fd768d33164567569ebcdfbaab0fedf1413",
+      "mode": "100644",
+      "size": 6049
+    },
+    {
+      "path": "video-ad-editor/scripts/21_avatar_scene.py",
+      "sha": "de17246fbf6a237b4e8c805be6081afd9bc70115",
+      "mode": "100644",
+      "size": 6829
+    },
+    {
+      "path": "video-ad-editor/scripts/22_hook.py",
+      "sha": "dadbfc2c3cdde5b2d9d8f49e3b9bdf7193eccca6",
+      "mode": "100644",
+      "size": 32847
+    },
+    {
+      "path": "video-ad-editor/scripts/22b_hook_center.py",
+      "sha": "8df366a19ef50fa7dda2025579a198ee11c8eb36",
+      "mode": "100644",
+      "size": 2235
+    },
+    {
+      "path": "video-ad-editor/scripts/23_beatfx_render.js",
+      "sha": "5fff1ea88d67be03f7c658b624f251daeb747d8f",
+      "mode": "100644",
+      "size": 18087
+    },
+    {
+      "path": "video-ad-editor/scripts/23_headcrop.py",
+      "sha": "15df370e1b8b1ca1b7d6559a2c2ac6aca7da61dc",
+      "mode": "100644",
+      "size": 3665
+    },
+    {
+      "path": "video-ad-editor/scripts/24_podcast_wide.py",
+      "sha": "3fed7b0ed2d06cfe1d5c874bf9bb0849167450f6",
+      "mode": "100644",
+      "size": 13516
+    },
+    {
+      "path": "video-ad-editor/scripts/25_scopes.py",
+      "sha": "60e20dacef5831887d64fe01064244f1e96eb636",
+      "mode": "100644",
+      "size": 12535
+    },
+    {
+      "path": "video-ad-editor/scripts/26_find_shots.py",
+      "sha": "9d8ac3605c5a27d57520959847e7fba6a6c0c7a2",
+      "mode": "100644",
+      "size": 11342
+    },
+    {
+      "path": "video-ad-editor/scripts/27_web_capture.js",
+      "sha": "6a0b02a0f2534dc786f6170b97e64d38ae82d8cf",
+      "mode": "100644",
+      "size": 6763
+    },
+    {
+      "path": "video-ad-editor/scripts/28_cover.py",
+      "sha": "242229aa691325590856e5cfa45eb04a84ffe951",
+      "mode": "100644",
+      "size": 34383
+    },
+    {
+      "path": "video-ad-editor/scripts/29_handtrack.py",
+      "sha": "2d5cf45eb6432427d150e7204bef6cca9ec17c0f",
+      "mode": "100644",
+      "size": 4368
+    },
+    {
+      "path": "video-ad-editor/scripts/30_demo.js",
+      "sha": "20266152b1ef0eaf8d89e700b58402a11df80e93",
+      "mode": "100644",
+      "size": 16444
+    },
+    {
+      "path": "video-ad-editor/scripts/31_device3d.js",
+      "sha": "465715d166bc754f8a3d955ebcb1489232335b11",
+      "mode": "100644",
+      "size": 8072
+    },
+    {
+      "path": "video-ad-editor/scripts/32_midframes.py",
+      "sha": "b3b9e749cedbba36b2fc88126042451d91a2e1db",
+      "mode": "100644",
+      "size": 9332
+    },
+    {
+      "path": "video-ad-editor/scripts/33_thumb.py",
+      "sha": "4393d7392f2f31686f7edbd61ca64aa816f4be1a",
+      "mode": "100644",
+      "size": 11121
+    },
+    {
+      "path": "video-ad-editor/scripts/34_phone_preview.py",
+      "sha": "34a0c4bb30eaaee7a0d0f7e05b6baee3d702b344",
+      "mode": "100644",
+      "size": 4013
+    },
+    {
+      "path": "video-ad-editor/scripts/35_moves.py",
+      "sha": "9c49e43e3c2d41d6f5cc93a825a4f333e29586f4",
+      "mode": "100644",
+      "size": 67686
+    },
+    {
+      "path": "video-ad-editor/scripts/36_facetrack.py",
+      "sha": "3dd955da49ab3cd26005edecb8eb30ff034a12c8",
+      "mode": "100644",
+      "size": 3776
+    },
+    {
+      "path": "video-ad-editor/scripts/37_env.py",
+      "sha": "ef391dfde2d6402d721b8f763e0121cd44735676",
+      "mode": "100644",
+      "size": 2410
+    },
+    {
+      "path": "video-ad-editor/scripts/40_capcut.py",
+      "sha": "80f881497b88eaa69b6c1ea1adc6bd633891b527",
+      "mode": "100644",
+      "size": 52075
+    },
+    {
+      "path": "video-ad-editor/scripts/41_logo3d.js",
+      "sha": "9629919c27333a0cbd508aa55a9cc96877f95d9f",
+      "mode": "100644",
+      "size": 4863
+    },
+    {
+      "path": "video-ad-editor/scripts/41_review.py",
+      "sha": "034b851344189a7a65e8988e76495cb17887f7f4",
+      "mode": "100644",
+      "size": 38137
+    },
+    {
+      "path": "video-ad-editor/scripts/43_textbox.py",
+      "sha": "df2bf56483845afe1de1ace8934ee2f3fa742da9",
+      "mode": "100644",
+      "size": 12706
+    },
+    {
+      "path": "video-ad-editor/scripts/44_matte.py",
+      "sha": "61551a81d4729bc9dcdd872687373b430fd240ac",
+      "mode": "100644",
+      "size": 7741
+    },
+    {
+      "path": "video-ad-editor/scripts/45_text3d.py",
+      "sha": "56b07f41d40b403fbb50e755384f7ed16b156018",
+      "mode": "100644",
+      "size": 2648
+    },
+    {
+      "path": "video-ad-editor/scripts/46_motion_sfx.mjs",
+      "sha": "42c79cc87021820e2aa0247315f16e68f27eb9f7",
+      "mode": "100644",
+      "size": 2805
+    },
+    {
+      "path": "video-ad-editor/scripts/47_surface.py",
+      "sha": "5f638260fdb7408b2c0c24b52fed023effbeaeea",
+      "mode": "100644",
+      "size": 35580
+    },
+    {
+      "path": "video-ad-editor/scripts/48_film.py",
+      "sha": "a1f5629bd1559f3688305a6508945efc87a10030",
+      "mode": "100644",
+      "size": 22857
+    },
+    {
+      "path": "video-ad-editor/scripts/_chrome_flags.js",
+      "sha": "1a2cbc98e22a73594fc94df3ce19a076691351c1",
+      "mode": "100644",
+      "size": 1407
+    },
+    {
+      "path": "video-ad-editor/scripts/_compat.sh",
+      "sha": "9493eff6ed605052a31f0c792bbf0daf356693bb",
+      "mode": "100644",
+      "size": 2689
+    },
+    {
+      "path": "video-ad-editor/scripts/_cutout.py",
+      "sha": "3d608420f908bc005bed460fb72ceea7144f5a62",
+      "mode": "100644",
+      "size": 6423
+    },
+    {
+      "path": "video-ad-editor/scripts/_landscape.py",
+      "sha": "eeb0ed0a2ccadd0dcd0f89c283e39d9925435cbe",
+      "mode": "100644",
+      "size": 7345
+    },
+    {
+      "path": "video-ad-editor/scripts/beat-fx.js",
+      "sha": "65fffb4b34a736130255b898f9d5810bebdb020f",
+      "mode": "100644",
+      "size": 42448
+    },
+    {
+      "path": "video-ad-editor/scripts/beat.py",
+      "sha": "2017b05ebc188b9fe78a4362143d8718a375232a",
+      "mode": "100644",
+      "size": 18558
+    },
+    {
+      "path": "video-ad-editor/scripts/collage-assets/LICENSES.md",
+      "sha": "215807a11d7038759dee0121b58b03e524dd6799",
+      "mode": "100644",
+      "size": 675
+    },
+    {
+      "path": "video-ad-editor/scripts/collage-assets/bug_note.jpg",
+      "sha": "e48fabc8e8dc0fbf09155a7c72ce395e521f885a",
+      "mode": "100644",
+      "size": 140770
+    },
+    {
+      "path": "video-ad-editor/scripts/collage-assets/cards_bw.jpg",
+      "sha": "6960e2a0efde725ae6d20cf8a4de4a578c79ef63",
+      "mode": "100644",
+      "size": 404814
+    },
+    {
+      "path": "video-ad-editor/scripts/collage-assets/mcc_bw.jpg",
+      "sha": "003e13d8e50730ae9c9e01839c136a0df54525d9",
+      "mode": "100644",
+      "size": 340868
+    },
+    {
+      "path": "video-ad-editor/scripts/collage.TEMPLATE.html",
+      "sha": "d5bdaafea8212edcfbb04f774c23abced668abef",
+      "mode": "100644",
+      "size": 33974
+    },
+    {
+      "path": "video-ad-editor/scripts/compose.EXAMPLES.js",
+      "sha": "6f6b133a9d1e98b5e7276cc80a2c7a0dc5430853",
+      "mode": "100644",
+      "size": 17589
+    },
+    {
+      "path": "video-ad-editor/scripts/compose.PODCAST.html",
+      "sha": "2027614d18bc65a93614913797920bfac3cef992",
+      "mode": "100644",
+      "size": 14338
+    },
+    {
+      "path": "video-ad-editor/scripts/compose.REFERENCE.html",
+      "sha": "19da7f77a0bee9d3d541da118350b853f283c7c1",
+      "mode": "100644",
+      "size": 107576
+    },
+    {
+      "path": "video-ad-editor/scripts/depth.js",
+      "sha": "9f4ab9ea9e9501b49830fc4034cd61c328127100",
+      "mode": "100644",
+      "size": 37875
+    },
+    {
+      "path": "video-ad-editor/scripts/facetrack.swift",
+      "sha": "80f7a107322dd50019a5698be517582a7abbca7a",
+      "mode": "100644",
+      "size": 2193
+    },
+    {
+      "path": "video-ad-editor/scripts/handpose.swift",
+      "sha": "439dd593e4c2c2f0dc218c7ce73556aba7798d9e",
+      "mode": "100644",
+      "size": 1475
+    },
+    {
+      "path": "video-ad-editor/scripts/hdr2sdr.swift",
+      "sha": "a764555719d7739be0c8f14b424c82047ee77b0c",
+      "mode": "100644",
+      "size": 3744
+    },
+    {
+      "path": "video-ad-editor/scripts/hook-card.js",
+      "sha": "016460602a7ca83d04d9937e0b901a3d3ff0c990",
+      "mode": "100644",
+      "size": 18027
+    },
+    {
+      "path": "video-ad-editor/scripts/motion-kit.js",
+      "sha": "5874c2eeb0157f7ab1d35f06504947f73399a2a6",
+      "mode": "100644",
+      "size": 25792
+    },
+    {
+      "path": "video-ad-editor/scripts/moves-compose.js",
+      "sha": "ffebd4b0ecab50695237963873c15d982f117dcb",
+      "mode": "100644",
+      "size": 35919
+    },
+    {
+      "path": "video-ad-editor/scripts/personmask.swift",
+      "sha": "5ffcee77b9ed700cb2c02e4450e73fa095515995",
+      "mode": "100644",
+      "size": 2617
+    },
+    {
+      "path": "video-ad-editor/scripts/remotion-template.bundle.json",
+      "sha": "22d9982e5b44cbdf4d6204528e20d441bab2537f",
+      "mode": "100644",
+      "size": 20605
+    },
+    {
+      "path": "video-ad-editor/scripts/review.TEMPLATE.html",
+      "sha": "2bd9d01908643cc70f94235b95160190a1877ee4",
+      "mode": "100644",
+      "size": 19540
+    },
+    {
+      "path": "video-ad-editor/scripts/review/cover.html",
+      "sha": "1319e80fefa19e8231119a3dc7cf3d370731fbcc",
+      "mode": "100644",
+      "size": 2647
+    },
+    {
+      "path": "video-ad-editor/scripts/review/cover_render.js",
+      "sha": "a62f21c3e9a67e6c7bdfaef5c5275776ff4ba946",
+      "mode": "100644",
+      "size": 1130
+    },
+    {
+      "path": "video-ad-editor/scripts/review/overlay.html",
+      "sha": "f6f81e53fa32a55aa3b4a1a2c55ea100e114bc19",
+      "mode": "100644",
+      "size": 11941
+    },
+    {
+      "path": "video-ad-editor/scripts/review/render_overlay.js",
+      "sha": "9d7dcc1358e80559feac3f999412962f5c940579",
+      "mode": "100644",
+      "size": 2120
+    },
+    {
+      "path": "video-ad-editor/scripts/review/review.py",
+      "sha": "304d1fff6d469f377909f67a8e26606742abb5b4",
+      "mode": "100644",
+      "size": 29278
+    },
+    {
+      "path": "video-ad-editor/scripts/review/stage.py",
+      "sha": "ccbb89cd20a980a950a83f2c8f0e34d5a6a688d9",
+      "mode": "100644",
+      "size": 3224
+    },
+    {
+      "path": "video-ad-editor/scripts/studio.html",
+      "sha": "647f92792a32004a9271715307c464ecf5ec18ce",
+      "mode": "100644",
+      "size": 32085
+    },
+    {
+      "path": "video-ad-editor/sfx/bank.npz",
+      "sha": "15b35fca25d78869aeea983a01c977383f95ac02",
+      "mode": "100644",
+      "size": 886396
+    },
+    {
+      "path": "video-ad-editor/studio/README.md",
+      "sha": "6abd105fcb070b3b7a316490a89cbc7197a273ae",
+      "mode": "100644",
+      "size": 970
+    },
+    {
+      "path": "video-ad-editor/studio/sfx_prev/tap.wav",
+      "sha": "7e15075a9609d39b8cd7457351b4ba6f44fcd244",
+      "mode": "100644",
+      "size": 8684
+    },
+    {
+      "path": "video-ad-editor/studio/sfx_prev/thud.wav",
+      "sha": "86c6a65f3292e0766ae7615210dc0e6791e1f144",
+      "mode": "100644",
+      "size": 28844
+    },
+    {
+      "path": "video-ad-editor/studio/sfx_prev/whoosh_down.wav",
+      "sha": "03ca42ca473cce79ca545af1a0d098dfba13eb9b",
+      "mode": "100644",
+      "size": 28844
+    },
+    {
+      "path": "video-ad-editor/studio/sfx_prev/whoosh_up.wav",
+      "sha": "09095614da708b4427bf14c9b6ebb36aa33afe1f",
+      "mode": "100644",
+      "size": 32684
+    },
+    {
+      "path": "video-ad-editor/studio/studio-mobile.html",
+      "sha": "e8143ab7cfeeedacdd11336168d80be96273ee91",
+      "mode": "100644",
+      "size": 39628
+    },
+    {
+      "path": "video-ad-editor/studio/studio-share.html",
+      "sha": "8863cd5e0cc907a7e9f14c684bc23fb9641184b0",
+      "mode": "100644",
+      "size": 2662
+    },
+    {
+      "path": "video-ad-editor/studio/studio.py",
+      "sha": "317bc8b7e5b0dd5798e67a8ade2af212573e7113",
+      "mode": "100644",
+      "size": 18073
+    }
+  ]
+}
