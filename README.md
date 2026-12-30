@@ -2,6 +2,14 @@
 
 A local editor for scripted animation, recorded footage and mixed-media work. Use it from the terminal or give [the workflow](SKILL.md) to a collaborator. No account, plugin, hosted model or API key is required. One set of commands handles new projects and existing scene-based projects. Every project can use the bundled [motion toolkit](ORIGINAL.md), including 3D, physics, the move catalogue and timed sound effects. Chromium draws the frames. FFmpeg assembles, mixes and verifies the delivery.
 
+## Ask for a video
+
+Open this folder in an assistant with file and terminal access and ask in ordinary language. For example, “Make a 20-second landscape video showing how to fold a paper airplane. Use animated diagrams and no narration.”
+
+[AGENTS.md](AGENTS.md) and editor instruction files point to one [production workflow](SKILL.md). The assistant interprets the request, develops a project-specific design, checks sources and rights, writes the script, obtains any authorized narration, builds the scenes, runs the tools and reviews the result. It can start with just a topic. It should ask only when a necessary decision, permission or asset is missing.
+
+Some hosts do not load repository instructions automatically. In that case, add “Read the root SKILL.md and follow it end to end” to the request. You can also print the guide with `node video.mjs workflow` before installing dependencies. An assistant without file access, command execution or audiovisual inspection can only do the parts its host supports. The CLI itself has no model or speech service built in.
+
 ## First project
 
 Use Node.js 20+, npm, tar, FFmpeg with libx264 and ffprobe. For the complete workflow also install Python 3 with venv. On a new machine run these commands from this directory.
@@ -19,14 +27,33 @@ The two Python steps enable automatic scheduling of untimed scene projects and g
 
 With a compatible Chromium already installed you can skip the browser download and set CHROME to its executable. On macOS, for example, use `export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`. No network is needed for normal rendering.
 
+## Production commands
+
+The assistant normally runs these. To use the editor by hand, create a folder, author the content, then run production.
+
 ```sh
-node video.mjs new projects/first
-node video.mjs check projects/first
-node video.mjs preview projects/first 0 1.49 1.5 2 --safe
-node video.mjs draft projects/first
-node video.mjs render projects/first
-node video.mjs verify projects/first
+node video.mjs new projects/first --brief "Show how to fold a paper airplane"
+# Write the brief, script, visuals and any audio in projects/first.
+node video.mjs produce projects/first
 ```
+
+`--brief -` reads plain text from stdin. The request is kept in BRIEF.md. Never interpolate untrusted text into a shell command. The new project includes a disposable test slate. Production rejects the untouched slate unless every beat provides a clip, image or scene.
+
+`produce DIR` validates the project, previews the first and last frames, cover time, beats and transitions with guides, renders a full draft, exports the final film, verifies it and packages the delivery. For a creative review between passes use the two commands below.
+
+```sh
+node video.mjs produce projects/first --draft-only
+# Inspect picture, script, captions and sound. Revise and repeat as needed.
+node video.mjs produce projects/first --final-only
+```
+
+The final phase checks and renders the current source afresh. It does not check whether a person or assistant watched the draft. The editor keeps individual check, preview, draft, render and verify commands for focused work.
+
+- **build/delivery/** contains only final.mp4, cover.jpg and any nonempty caption.txt and subtitles.srt. Creating this local folder does not publish the video.
+- **build/production.json** records the latest run's stages, technical status, warnings, files or failure. A failed or draft-only run preserves any previous package. Only use the delivery when the current run is verified and the content has been reviewed.
+- **REVIEW.md** is for observations about the actual picture, audio and public copy. Automated checks cannot assess factual accuracy, creative quality or intelligibility.
+
+To enforce required outputs on a project, add `"delivery":{"voice":true,"subtitles":true,"caption":true}` to project.json with only the fields you need. A required recording uses role voice. Draft-only builds report missing deliverables so visual work can continue. Full production and final-only builds stop on missing requirements. These checks cover track configuration, overall audio presence and nonempty sidecars. They cannot recognize the speaker or judge transcript accuracy. Use `"voice":false` for intentional silent versions with unused narration notes.
 
 Already have a project? Skip new and run the very same check, preview, draft, render and verify commands on its folder. Authored timelines and recordings stay in place. Older projects use a scene-edits.json review file. See [how existing projects load](ORIGINAL.md).
 
@@ -51,7 +78,7 @@ See [Orbit](examples/orbit/scenes/film.js) for an isolated motion study. Run `np
 
 Use `preview DIR` to sample each beat or specify times in seconds. Add `--safe` for guides. Use `draft DIR 1.25 2.8` for a fast range at half size and full frame rate. A full draft or render writes **review.html** beside the MP4. Open it locally in an H.264-capable browser. Pick a beat, scrub, step by frame, adjust timing and edit copy. Download script.json, preserve your original, replace the project's source script and rebuild. The review page shows the last encode. Changing words does not re-record a voice. Full frame-accurate checks should use the exported file and ffprobe.
 
-Generated folders are build/preview, build/draft and build/render. Each successful command replaces its own folder. Save versions elsewhere. Do not run two builds of the same kind for the same project concurrently. The final package includes final.mp4, cover.jpg, subtitles.srt, caption.txt, master.wav, sheet.jpg, qc.json, review.html, timeline.json and narration.txt. Only send the selected delivery files. The timeline, script and review page can contain internal material.
+Generated folders are build/preview, build/draft, build/render and build/delivery. Each successful command replaces its own folder. Save versions elsewhere. Run one build per project at a time. The final package includes final.mp4, cover.jpg, subtitles.srt, caption.txt, master.wav, sheet.jpg, qc.json, review.html, timeline.json and narration.txt. Only send the selected delivery files. The timeline, script and review page can contain internal material.
 
 ## Timeline
 

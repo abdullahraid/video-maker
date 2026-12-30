@@ -6,11 +6,15 @@ import {parseArgs} from 'node:util'
 import {openProject,assemble} from './engine/workflow.js'
 import {original,toolkit,python} from './engine/original.js'
 import {requireThat,srt} from './engine/project.js'
-import {launch,canvas} from './engine/browser.js'
+import {createProject,produce,replaceOutput} from './engine/production.js'
 import {checkMedia,run,encode,mux,sheet} from './engine/media.js'
 import {inspect} from './engine/verify.js'
 
 const help = `video-maker • node video.mjs <command> [project directory]
+  workflow                   Print the production guide for any assistant
+  new DIR [--brief TEXT]     Start a fresh project (use --brief - for stdin)
+  produce DIR                Check, preview, draft, render, verify and package
+                             --draft-only stops for review, --final-only resumes
   doctor                     Check dependencies and launch the renderer
   moves [list|plan ...]      Explore the motion library or plan a sequence
   styles                     List optional style presets
@@ -18,7 +22,6 @@ const help = `video-maker • node video.mjs <command> [project directory]
   tools                      List production tools
   tool PATH [args...]        Run a production tool
   audit                      Verify all pinned upstream files
-  new DIR                    Create an independent project
   check DIR                  Validate timing, assets and source lengths
   preview DIR [seconds...]   Render stills, optionally --safe
   draft DIR [start end]      Half-size review movie, in seconds
@@ -29,6 +32,7 @@ const save = (file,data) => fs.writeFileSync(file,JSON.stringify(data,null,2)+'\
 
 async function main() {
   const [action,...args]=process.argv.slice(2)
+  if(action==='workflow') return process.stdout.write(fs.readFileSync(new URL('./SKILL.md',import.meta.url)))
   if(action==='original') return original(args) // older automation
   if(action==='library') return console.log(toolkit())
   if(action==='tools') return original(['list'])
@@ -49,10 +53,16 @@ async function main() {
     return original(['moves',...args])
   }
   const {positionals:[cmd,dir,...rest],values} = parseArgs({allowPositionals:true,options:{
+    brief:{type:'string'}, 'draft-only':{type:'boolean'}, 'final-only':{type:'boolean'},
     safe:{type:'boolean'}, help:{type:'boolean',short:'h'}
   }})
   if (!cmd || values.help) return console.log(help)
+  requireThat(values.brief===undefined||cmd==='new','Use --brief with new')
+  const draftOnly=values['draft-only'],finalOnly=values['final-only']
+  requireThat(!(draftOnly||finalOnly)||cmd==='produce','Use production flags with produce')
+  requireThat(!(draftOnly&&finalOnly),'Choose only one production phase')
   if (cmd==='doctor') {
+    const {launch}=await import('./engine/browser.js')
     for (const tool of ['ffmpeg','ffprobe']) console.log(run(tool,['-version']).stdout.split('\n')[0])
     requireThat(run('ffmpeg',['-hide_banner','-encoders']).stdout.includes('libx264'),'FFmpeg needs libx264')
     console.log('Motion library',toolkit())
@@ -64,17 +74,20 @@ async function main() {
     console.log('Chromium',browser.version(),'• Node',process.version)
     return browser.close()
   }
-  requireThat(dir && ['new','check','preview','render','draft','verify'].includes(cmd),help)
+  requireThat(dir && ['new','produce','check','preview','render','draft','verify'].includes(cmd),help)
   requireThat(!values.safe || cmd==='preview','Safety guides apply only to previews')
   requireThat(cmd==='preview' || (cmd==='draft' && rest.length===2) || !rest.length,help)
   if (cmd==='new') {
-    fs.mkdirSync(path.dirname(path.resolve(dir)),{recursive:true})
-    fs.mkdirSync(dir)
-    fs.cpSync(fileURLToPath(new URL('./template/',import.meta.url)),dir,{recursive:true,errorOnExist:true,force:false})
-    console.log('Created',path.resolve(dir))
+    const brief=values.brief==='-' ? fs.readFileSync(0,'utf8') : values.brief
+    console.log('Created',createProject(dir,brief))
+    console.log('Follow SKILL.md to author the video before production.')
     return
   }
-  const {root,data:p,lines,caption}=openProject(dir)
+  if(cmd==='produce') return produce(dir,values,execute)
+  return execute(cmd,openProject(dir),rest,values.safe)
+}
+
+async function execute(cmd,{root,data:p,lines,caption},rest=[],safe=false) {
   const build=path.join(root,'build')
   const target=path.join(build,cmd==='verify'?'render':cmd)
   if (cmd==='verify') {
@@ -82,7 +95,7 @@ async function main() {
     requireThat(fs.readFileSync(path.join(target,'caption.txt'),'utf8')===caption,'Caption changed since export')
     requireThat(fs.readFileSync(path.join(target,'subtitles.srt'),'utf8')===srt(p.captions),'Subtitles changed since export')
     console.log(qc)
-    return
+    return qc
   }
   checkMedia(root,p)
   console.log(p.width+'×'+p.height, p.fps+' fps',p.frames+' frames',p.duration+' s')
@@ -91,6 +104,7 @@ async function main() {
     return
   }
 
+  const {launch,canvas}=await import('./engine/browser.js')
   const draft=cmd==='draft', preview=cmd==='preview'
   const scale=n=> draft ? 2*Math.round(n/4) : n
   const width=scale(p.width), height=scale(p.height)
@@ -104,7 +118,7 @@ async function main() {
   try {
     const browser=await launch()
     try {
-      const frame=await canvas(browser,root,p,width,height,draft?1:(p.samples??1),values.safe)
+      const frame=await canvas(browser,root,p,width,height,draft?1:(p.samples??1),safe)
       const still=(i,name,cover=false)=>encode(root,p,frame,out(name),{start:i,count:1,width,height,still:true,cover})
       if(p.physicsCues) save(out('physics-sfx.json'),p.physicsCues)
       if (preview) {
@@ -142,12 +156,7 @@ async function main() {
       fs.writeFileSync(out('subtitles.srt'),srt(subs))
       fs.writeFileSync(out('narration.txt'),p.beats.map(b=>b.say).filter(Boolean).join(' ')+'\n')
     }
-    // Only replace the previous generated directory after every step succeeds.
-    const old=work+'-old'
-    if (fs.existsSync(target)) fs.renameSync(target,old)
-    try { fs.renameSync(work,target) }
-    catch (e) { if (fs.existsSync(old)) fs.renameSync(old,target); throw e }
-    fs.rmSync(old,{recursive:true,force:true})
+    replaceOutput(work,target)
     console.log(target)
   } finally { fs.rmSync(work,{recursive:true,force:true}) }
 }
