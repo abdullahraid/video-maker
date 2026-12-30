@@ -61,7 +61,7 @@ export function original([action,...args]) {
     return
   }
   if(action==='list') {
-    for(const f of manifest.files) if(/^video-ad-editor\/(scripts|studio|motion)\/[^/]+\.(m?js|py|sh|swift)$/.test(f.path))
+    for(const f of manifest.files) if(/^video-ad-editor\/(scripts|studio|motion)\/(?:review\/)?[^/]+\.(m?js|py|sh|swift)$/.test(f.path))
       console.log(f.path.slice('video-ad-editor/'.length))
     return
   }
@@ -73,6 +73,17 @@ export function original([action,...args]) {
   const shortcuts={render:'motion/render.js',timeline:'motion/timeline.py',audio:'motion/audio.py',moves:'scripts/35_moves.py'}
   const file=action==='run'?args.shift():shortcuts[action]
   if(action!=='path') requireThat(typeof file==='string' && manifest.files.some(f=>f.path==='video-ad-editor/'+file),usage)
+  toolkit()
+  if(action==='path') return console.log(work)
+  const exe={'.py':python(),'.js':process.execPath,'.mjs':process.execPath,'.sh':'bash','.swift':'swift'}[path.extname(file)]
+  requireThat(exe,'Use original path for non-script assets')
+  const script=local(path.join(work,'video-ad-editor'),file)
+  const result=spawnSync(exe,[script,...args],{stdio:'inherit'})
+  if(result.error) throw result.error
+  process.exitCode=result.status ?? 1
+}
+
+export function toolkit() {
   if(!fs.existsSync(work)) {
     fs.mkdirSync(cache,{recursive:true})
     // Original scripts use CommonJS. Keep the archive and working files distinct.
@@ -80,14 +91,14 @@ export function original([action,...args]) {
     const tmp=fs.mkdtempSync(path.join(cache,'install-'))
     try {
       unpack(path.join(tmp,'source'))
-      fs.renameSync(path.join(tmp,'source'),work)
+      try {fs.renameSync(path.join(tmp,'source'),work)}
+      catch(e) {if(!fs.existsSync(work)) throw e}
     } finally {fs.rmSync(tmp,{recursive:true,force:true})}
   }
-  if(action==='path') return console.log(work)
-  const exe={'.py':'python3','.js':process.execPath,'.mjs':process.execPath,'.sh':'bash','.swift':'swift'}[path.extname(file)]
-  requireThat(exe,'Use original path for non-script assets')
-  const script=local(path.join(work,'video-ad-editor'),file)
-  const result=spawnSync(exe,[script,...args],{stdio:'inherit'})
-  if(result.error) throw result.error
-  process.exitCode=result.status ?? 1
+  return path.join(work,'video-ad-editor')
+}
+
+export function python() {
+  const venv=path.join(base,'build','python','bin','python3')
+  return process.env.VIDEO_MAKER_PYTHON || (fs.existsSync(venv) ? venv : 'python3')
 }

@@ -11,7 +11,7 @@ async function decode(file, options, consume) {
   requireThat((await done)[0]===0, 'Could not decode export')
 }
 
-export async function inspect(file, {fps, width, height, frames, audio}) {
+export async function inspect(file, {fps, width, height, frames, audio, sfx, music}) {
   const streams = probe(file)
   const v = streams.find(s=>s.codec_type==='video')
   const a = streams.find(s=>s.codec_type==='audio')
@@ -53,7 +53,7 @@ export async function inspect(file, {fps, width, height, frames, audio}) {
     'loudnorm=print_format=json','-f','null','-']).stderr
   const loud = JSON.parse(log.slice(log.lastIndexOf('{'), log.lastIndexOf('}') + 1))
   const warnings=[]
-  if (audio.length && !Number.isFinite(Number(loud.input_tp))) warnings.push('Configured audio is silent')
+  if ((audio.length||sfx?.length||music) && !Number.isFinite(Number(loud.input_tp))) warnings.push('Configured audio is silent')
   if (Number(loud.input_tp)>-1) warnings.push('True peak exceeds −1 dBTP')
   if (longest>=fps/2) warnings.push('Check holds of half a second or longer')
   return {frames:count, fps, width, height, duration, decodedAudioSamples:bytes/4,

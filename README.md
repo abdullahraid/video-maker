@@ -1,16 +1,21 @@
 # Video Maker
 
-A local editor for scripted animation, recorded footage and mixed-media work. Use it from the terminal or give [the workflow](SKILL.md) to a collaborator. No account, plugin, hosted model or API key is required. The core uses Playwright. A separate [compatibility mode](ORIGINAL.md) includes the complete upstream source archive and uses optional Puppeteer. Rendering uses Chromium for Canvas and FFmpeg for composition, mixing, encoding and inspection.
+A local editor for scripted animation, recorded footage and mixed-media work. Use it from the terminal or give [the workflow](SKILL.md) to a collaborator. No account, plugin, hosted model or API key is required. One set of commands handles new projects and existing scene-based projects. Every project can use the bundled [motion toolkit](ORIGINAL.md), including 3D, physics, the move catalogue and timed sound effects. Chromium draws the frames. FFmpeg assembles, mixes and verifies the delivery.
 
 ## First project
 
-Use Node.js 20+, npm, FFmpeg with libx264 and ffprobe. On a new machine run these commands from this directory.
+Use Node.js 20+, npm, tar, FFmpeg with libx264 and ffprobe. For the complete workflow also install Python 3 with venv. On a new machine run these commands from this directory.
 
 ```sh
 npm ci
 npx playwright-core install chromium
+python3 -m venv build/python
+build/python/bin/python3 -m pip install numpy scipy
 npm run doctor
+node video.mjs audit
 ```
+
+The two Python steps enable automatic scheduling of untimed scene projects and generated sound effects. The main renderer and recorded tracks can run without Python. Set VIDEO_MAKER_PYTHON to use a different interpreter.
 
 With a compatible Chromium already installed you can skip the browser download and set CHROME to its executable. On macOS, for example, use `export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`. No network is needed for normal rendering.
 
@@ -23,7 +28,11 @@ node video.mjs render projects/first
 node video.mjs verify projects/first
 ```
 
+Already have a project? Skip new and run the very same check, preview, draft, render and verify commands on its folder. Authored timelines and recordings stay in place. Older projects use a scene-edits.json review file. See [how existing projects load](ORIGINAL.md).
+
 **New creates a technical test slate.** Replace it before delivery. The template has an empty style object and no logo, palette, font assets, voice, soundtrack, ending, narrative structure or editorial policy. The numbered timing slate is disposable. Each project owns every creative decision. Use any directory, including a separate repository. The command refuses to overwrite an existing project. Keep source backups as the default projects/ folder is ignored by Git.
+
+For a working example combining the tools, run `node video.mjs render examples/handoff`. The [film](examples/handoff/scenes/film.js) combines a fixed-step physics simulation and smooth camera travel with a [scripted text effect](examples/handoff/script.json), a [3D scene](examples/handoff/scenes/turn.js) and a sound cue. Only that project defines the look.
 
 See [Orbit](examples/orbit/scenes/film.js) for an isolated motion study. Run `npm run demo` to recreate it. It is never loaded by new projects. Run `npm test` to exercise the editor, including a short synthetic footage and sound test.
 
@@ -82,10 +91,18 @@ Add these fields to project.json for local audio. Use only material you are enti
 
 Audio defaults to time zero at unity gain. A short source ends naturally. Specify duration to trim deliberately and time a fade-out relative to that trim. A voice role guards against accidentally clipping the end of a long recording with known duration. The independent 48 kHz stereo mix includes a limiter. Set levels according to the brief and read qc.json. No audio inputs produce a silent stereo track.
 
+### Timed effects
+
+Add an optional sfx.json in the project folder. Use a list such as `[{"type":"slide","at":"scene:detail","gain":0.35}]`. Effects share the voice and frame clock. The bundled audio tools process explicitly selected effects, voice and any configured background bed. The final mixer adds any remaining local audio tracks. New projects start silent. The optional usePhysicsSound setting includes cues that scene code registers in MOTION.cues. Registered cues also appear in physics-sfx.json.
+
 ## Motion API
 
-Export a synchronous `draw({ctx, w, h, frame, t, lt, u, p, beat, style, images, subtitle, cue, m, art, motion})` from scenes/film.js. Use sibling ES modules for larger films. Export `cover` with the same arguments for custom cover artwork. Otherwise coverAt samples the film. Draw from time alone. Each frame starts with a cleared canvas. Avoid wall clocks, random state and previous-frame dependencies. Use trusted project code and project-relative assets only.
+Export a synchronous `draw({ctx, w, h, frame, t, lt, u, p, beat, style, images, subtitle, cue, m, art, motion, kit, FX, THREE})` from scenes/film.js. Use sibling ES modules for larger films. Export `cover` with the same arguments for custom cover artwork. Otherwise coverAt samples the film. Draw from time alone. Each frame starts with a cleared canvas. Avoid wall clocks, random state and previous-frame dependencies. Use trusted project code and project-relative assets only.
 
+- kit supplies the full motion scene context. Its X is the active canvas context. FX and THREE are the kit.FX and kit.THREE objects. Use kit.stage3D(), kit.MK, kit.text, kit.D, kit.wordTime(), kit.beatPulse() and the rest of the upstream API alongside m.camera(). Export an async setup(args) to prepare assets and simulations once for the film.
+- Use `node video.mjs moves` for all 112 entries. For simple drawing functions, include `"moves":[{"id":"blurIn","text":"Example","at":0.1,"size":72,"x":540,"y":500}]` on a beat. The renderer draws these effects after scene content. A move's at defaults to the beat start and accepts word, line, beat and bar cues. The library includes timing rules and effects requiring functions, images or preparation. Use their documented API in code. Several effects use original design coordinates, so check position on other aspect ratios.
+- Set style.json palette and fonts by role to style kit.P and kit.text. Use `node video.mjs styles` to see the 19 optional presets. Set preset in style.json only when the project calls for one. The editor never selects a preset from previous work.
+- A beat can specify `"scene":"scenes/detail.js"`. The file registers MOTION.scene with the beat's id. Its draw(t, lt, kit, frame) receives the same data as film.draw in the fourth argument. A film can interleave these modules with ordinary beats, footage or stills. Both use the same transitions and optional overlay.
 - ctx is a standard Canvas 2D context. w and h always use the full design resolution. p is the compiled project including beats, cue times and style. t is global seconds. lt is local seconds. u runs from 0 to just below 1 within a beat.
 - cue('word:detail:0') gives an exact playback time. Use t for sync-sensitive actions, subtitles and text. A single draw function runs across every boundary. Draw global continuity or make cuts as the brief requires.
 - m provides clamp, mix, progress, smooth, travel, camera, through and retime. See [the math](engine/motion.js). m.travel takes normalized progress and an optional acceleration fraction. m.camera takes time, initial [x,y,zoom] and moves [start,end,x,y,zoom,optionalRamp]. Overlap the intervals for a flowing path. Use m.through(ctx, camera, w/2, h/2, paint) to draw in world coordinates.
@@ -100,7 +117,7 @@ Test the independent [transition project](examples/transitions/script.json) with
 {"id":"next","at":2.5,"transition":{"type":"wipe","dir":"up","dur":0.5}}
 ```
 
-All ten types are supported. Choose cut, crossfade, dip, flash, wipe, push, zoom, iris, blinds or glitch. A transition is centered on the beat boundary. The adjacent halves must fit and cannot overlap another transition. Duration defaults to 0.4 seconds. Both scenes draw during the overlap. lt may be negative or extend past the beat. u is clamped. A transition between recorded clips holds the first or last selected image beyond the trim. Audio keeps its own timing. Set fades explicitly. The source engine is available separately for exact legacy visuals.
+All ten types are supported. Choose cut, crossfade, dip, flash, wipe, push, zoom, iris, blinds or glitch. A transition is centered on the beat boundary. The adjacent halves must fit and cannot overlap another transition. Duration defaults to 0.4 seconds. Both scenes draw during the overlap. lt may be negative or extend past the beat. u is clamped. A transition between recorded clips holds the first or last selected image beyond the trim. Audio keeps its own timing. Set fades explicitly. Existing scene projects automatically use their original transition definitions and compositing behavior.
 
 - Set dir to ltr, rtl, up or down for push and wipe. Set at to [x,y] in design pixels for iris. Set n for blinds. Set color for dip or flash. Use color with bar for a visible reveal outline. Set ease to linear for a constant-speed push, wipe or zoom.
 - For optional temporal sampling, add `"motionBlur":{"samples":4,"shutter":0.5,"transitions":true,"ranges":[[1,1.5]]}` to project.json. Set blur to true on a beat to sample its entire duration. This resamples drawing and transitions within the shutter interval. It does not invent intermediate footage. A film can export overlay(args) to draw sharp, fixed elements after compositing.
@@ -114,4 +131,4 @@ The final uses lossless PNG frame transport, H.264 CRF 15, SDR BT.709, 4:2:0, AA
 
 ## Design lineage
 
-The preview, range and cue workflow was informed by [video-ad-editor](https://github.com/majedphotos/video-ad-editor). This implementation uses a standalone renderer, independent motion functions and ordinary project files. There is no runtime dependency on the original plugin. It does not import historical project formats, generate voice, publish, schedule, or transmit your files.
+Video Maker integrates the pinned [video-ad-editor](https://github.com/majedphotos/video-ad-editor) motion library with the local footage, timing, compositing and delivery workflow. The archive is included under its original license. The normal workflow runs locally and leaves publishing to the user. Extra production tools can require additional dependencies or services. Read [the toolkit guide](ORIGINAL.md) before invoking them.

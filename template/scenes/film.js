@@ -1,3 +1,4 @@
+// draw also receives kit, FX, THREE, cue and motion. See examples/handoff.
 // Temporary timing slate. Replace this function with the project's visual design.
 // The background is transparent wherever a footage clip is present.
 export function draw({ctx, w, h, beat, u, style, images}) {

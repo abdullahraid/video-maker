@@ -1,0 +1,5 @@
+{
+  "width": 1080, "height": 608, "fps": 60,
+  "duration": 4, "coverAt": 2.85, "bpm": 120,
+  "retime": [[0,0],["line:turn",2.15],[4,4]], "smoothing": 0.18
+}

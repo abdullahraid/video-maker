@@ -1,0 +1,4 @@
+[
+  {"id":"fall","at":0,"moves":[{"id":"blurIn","text":"Gravity","size":54,"y":96,"at":0.05}]},
+  {"id":"turn","at":2,"scene":"scenes/turn.js","transition":{"type":"push","dir":"up","dur":0.5}}
+]

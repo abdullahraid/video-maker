@@ -16,7 +16,7 @@ export function local(root, file) {
   return target
 }
 
-export function compile(project, lines, alignment = {lines: []}) {
+export function compile(project, lines, alignment = {lines: []}, voice = []) {
   const {fps, width, height, duration} = project
   for (const size of [width, height])
     requireThat(Number.isInteger(size) && size >= 16 && size % 2 === 0, 'Use even width and height')
@@ -40,6 +40,7 @@ export function compile(project, lines, alignment = {lines: []}) {
     const at = line.at ?? origin
     requireThat(seconds(at) && at < end && (i || at === 0), 'Check beat start (first must be 0) for ' + id)
     markers.set('line:' + id, at)
+    markers.set('scene:' + id, at)
     const words = (timing?.words ?? []).map(({s, e, w}, k) => {
       requireThat(seconds(origin) && seconds(s) && e > s && seconds(e) && origin + e <= end + 1e-6,
         'Invalid word timing in ' + id)
@@ -54,11 +55,21 @@ export function compile(project, lines, alignment = {lines: []}) {
     requireThat(beat.last > beat.frame, 'Beat order or sub-frame duration at ' + beat.id)
     if (beat.clip) requireThat(seconds(beat.in ?? 0), 'Invalid clip in point')
   }
+  for(const l of voice) {
+    markers.set('line:'+l.id,l.start)
+    l.words?.forEach((w,i)=>markers.set('word:'+l.id+':'+i,w.s))
+  }
   function resolve(value) {
     if (seconds(value)) return value
+    const grid=/^(beat|bar):(\d+)$/.exec(value)
+    if(grid) return (project.beatOffset??0)+Number(grid[2])*60/(project.bpm??120)*(grid[1]==='bar'?(project.beatsPerBar??4):1)
     requireThat(markers.has(value), 'Unknown time or cue ' + value)
     return markers.get(value)
   }
+  const sections=(project.sections??[]).map(section=>({
+    ...section,start:resolve(section.start??section.at)
+  })).sort((a,b)=>a.start-b.start)
+  sections.forEach((s,i)=>{ s.end??=sections[i+1]?.start??end })
   const cover = resolve(project.coverAt ?? 0)
   requireThat(cover < end, 'Cover outside video')
   const audio = (project.audio ?? []).map(track => {
@@ -87,7 +98,7 @@ export function compile(project, lines, alignment = {lines: []}) {
     requireThat(Number.isInteger(samples) && samples>=2 && samples<=16 && shutter>0 && shutter<=1 &&
       Array.isArray(ranges) && ranges.every(([a,b])=>seconds(a)&&seconds(b)&&b>a),'Invalid motion blur')
   }
-  return {...project, transitions:windows(beats,fps), frames, duration:end, beats, audio, anchors, captions, cover, cues:Object.fromEntries(markers)}
+  return {...project, sections, transitions:windows(beats,fps), frames, duration:end, beats, audio, anchors, captions, cover, cues:Object.fromEntries(markers)}
 }
 
 export function load(dir) {
@@ -101,6 +112,7 @@ export function load(dir) {
   const files = ['scenes/film.js', ...Object.values(p.images ?? {}), ...(p.fonts ?? []).map(f => f.file),
     ...data.audio.map(a => a.file), ...data.beats.filter(b => b.clip).map(b => b.clip)]
   for (const file of files) local(root, file)
+  for (const b of data.beats) if (b.scene) local(root,b.scene)
   for (const b of data.beats) if (b.image)
     requireThat(Object.hasOwn(data.images ?? {}, b.image), 'Unknown image ' + b.image)
   return {root, data, lines, caption:read('caption.txt')}

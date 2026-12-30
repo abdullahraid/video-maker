@@ -3,14 +3,21 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {parseArgs} from 'node:util'
-import {load,requireThat,srt} from './engine/project.js'
+import {openProject,assemble} from './engine/workflow.js'
+import {original,toolkit,python} from './engine/original.js'
+import {requireThat,srt} from './engine/project.js'
 import {launch,canvas} from './engine/browser.js'
-import {mix,checkMedia,run,encode,mux,sheet} from './engine/media.js'
+import {checkMedia,run,encode,mux,sheet} from './engine/media.js'
 import {inspect} from './engine/verify.js'
 
 const help = `video-maker • node video.mjs <command> [project directory]
   doctor                     Check dependencies and launch the renderer
-  original                   Show optional upstream compatibility tools
+  moves [list|plan ...]      Explore the motion library or plan a sequence
+  styles                     List optional style presets
+  library                    Locate motion modules, examples and reference docs
+  tools                      List production tools
+  tool PATH [args...]        Run a production tool
+  audit                      Verify all pinned upstream files
   new DIR                    Create an independent project
   check DIR                  Validate timing, assets and source lengths
   preview DIR [seconds...]   Render stills, optionally --safe
@@ -21,7 +28,26 @@ const help = `video-maker • node video.mjs <command> [project directory]
 const save = (file,data) => fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n')
 
 async function main() {
-  if (process.argv[2]==="original") return (await import('./engine/original.js')).original(process.argv.slice(3))
+  const [action,...args]=process.argv.slice(2)
+  if(action==='original') return original(args) // older automation
+  if(action==='library') return console.log(toolkit())
+  if(action==='tools') return original(['list'])
+  if(action==='tool') return original(['run',...args])
+  if(action==='audit') return original(['verify'])
+  if(action==='styles') {
+    const file=path.join(toolkit(),'motion/styles/catalog.json')
+    for(const style of JSON.parse(fs.readFileSync(file)).styles) console.log(style.id,style.name)
+    return
+  }
+  if(action==='moves') {
+    if(!args.length||args[0]==='list') {
+      const file=path.join(toolkit(),'motion/moves/catalog.json')
+      for(const item of JSON.parse(fs.readFileSync(file)).moves)
+        console.log(item.n,item.id,item.role,item.name)
+      return
+    }
+    return original(['moves',...args])
+  }
   const {positionals:[cmd,dir,...rest],values} = parseArgs({allowPositionals:true,options:{
     safe:{type:'boolean'}, help:{type:'boolean',short:'h'}
   }})
@@ -29,6 +55,11 @@ async function main() {
   if (cmd==='doctor') {
     for (const tool of ['ffmpeg','ffprobe']) console.log(run(tool,['-version']).stdout.split('\n')[0])
     requireThat(run('ffmpeg',['-hide_banner','-encoders']).stdout.includes('libx264'),'FFmpeg needs libx264')
+    console.log('Motion library',toolkit())
+    for(const dep of ['numpy','scipy']) {
+      try {run(python(),['-c','import '+dep]); console.log(dep,'available')}
+      catch {console.log(dep,'missing (optional scheduling or synthesized sound)')}
+    }
     const browser=await launch()
     console.log('Chromium',browser.version(),'• Node',process.version)
     return browser.close()
@@ -43,7 +74,7 @@ async function main() {
     console.log('Created',path.resolve(dir))
     return
   }
-  const {root,data:p,lines,caption}=load(dir)
+  const {root,data:p,lines,caption}=openProject(dir)
   const build=path.join(root,'build')
   const target=path.join(build,cmd==='verify'?'render':cmd)
   if (cmd==='verify') {
@@ -75,6 +106,7 @@ async function main() {
     try {
       const frame=await canvas(browser,root,p,width,height,draft?1:(p.samples??1),values.safe)
       const still=(i,name,cover=false)=>encode(root,p,frame,out(name),{start:i,count:1,width,height,still:true,cover})
+      if(p.physicsCues) save(out('physics-sfx.json'),p.physicsCues)
       if (preview) {
         const times=rest.length ? rest.map(Number) : p.beats.map(b=>(b.frame+b.last-1)/(2*p.fps))
         for (const t of times) {
@@ -89,7 +121,7 @@ async function main() {
     } finally { await browser.close() }
     if (!preview) {
       const movie=out(draft?'draft.mp4':'final.mp4')
-      mix(root,p,out('master.wav'))
+      assemble(root,p,work)
       mux(out('picture.mp4'),out('master.wav'),movie,p,start,count)
       fs.unlinkSync(out('picture.mp4'))
       if (draft) fs.unlinkSync(out('master.wav'))
@@ -98,7 +130,7 @@ async function main() {
       save(out('qc.json'),report)
       if (start===0 && count===p.frames) {
         const html=fs.readFileSync(new URL('./engine/review.html', import.meta.url),'utf8')
-        const payload=JSON.stringify({lines,starts:p.beats.map(b=>b.at),width,height,
+        const payload=JSON.stringify({sceneSource:!!p.sceneProject,lines,starts:p.beats.map(b=>b.at),width,height,
           frames:p.frames,fps:p.fps,movie:path.basename(movie)}).replaceAll('<','\\u003c')
         fs.writeFileSync(out('review.html'),html.replace('__PAYLOAD__',()=>payload))
       }

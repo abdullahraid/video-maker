@@ -37,11 +37,17 @@ textarea{width:100%;resize:vertical;display:block;min-height:60px;background:#1b
 </main>
 <footer><div class="row"><button id="prev">−1 frame</button><button id="next">+1 frame</button><output id="time"></output></div><small>Rendered picture and sound stay fixed until you rebuild.</small></footer>
 <div id="track"></div>
-<small>Keep a copy of the previous script. Replace the project’s script.json with your download, then render again. Recorded speech needs a separate audio edit.</small>
+<small id="hint">Keep a copy of the previous script. Replace the project’s script.json with your download, then render again. Recorded speech needs a separate audio edit.</small>
 <script id="data" type="application/json">__PAYLOAD__</script>
 <script>
 const $=id=>document.getElementById(id)
-const {lines,fps,frames,width,height,movie,starts}=JSON.parse($('data').textContent)
+const {sceneSource,lines,fps,frames,width,height,movie,starts}=JSON.parse($('data').textContent)
+const filename=sceneSource?'scene-edits.json':'script.json'
+if(sceneSource) {
+  $('save').textContent='Download '+filename
+  $('hint').textContent='Place scene-edits.json beside project.json and rebuild. Scene timing, transitions and subtitles change. Existing recordings and scene code stay intact.'
+  $('text').disabled=$('say').disabled=true
+}
 const v=$('movie'), duration=frames/fps
 v.src=movie
 $('meta').textContent=[width+' × '+height, fps+' fps',duration.toFixed(2)+' s'].join('   ·   ')
@@ -112,7 +118,7 @@ $('next').onclick=()=>seek((Math.round(v.currentTime*fps)+1)/fps)
 $('save').onclick=()=>{
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(lines,null,2)+'\n'],{type:'application/json'}))
-  a.download='script.json'
+  a.download=filename
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }

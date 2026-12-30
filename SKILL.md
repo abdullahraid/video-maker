@@ -16,6 +16,8 @@ Use this as a runbook with any editor, person or assistant. Read README.md for t
 7. Run render and verify. Review the decoded movie, motion and audio report, opening, closing, cover, subtitles and full caption. Inspect safe areas at intended viewing size. Distinguish machine checks from listening and visual review. Record unresolved issues.
 8. Hand off the requested exports and editable sources as appropriate. Keep internal notes separate. Publishing is a separate task.
 
-## Optional original engine
+## Working with the motion library
 
-See ORIGINAL.md for project formats, commands and scope. Use the original engine for existing scene modules, its full move bank, 3D scenes or a specialized upstream workflow. Use original new for a blank project in that format. Choose movement and transitions from the brief. The demo, example styles and personal preferences are never defaults for other projects. Always run timeline before original render. Keep archive integrity checks separate from checking the finished video.
+Use one workflow for all projects. Never ask the user to select a rendering engine. Run new only for a new project. For existing projects use check, preview, draft, render and verify directly on the folder. Preserve authored scene modules, timeline files and recordings. Keep generated review edits separate from source material.
+
+Use `node video.mjs moves`, `styles`, `library` and `tools` to discover techniques. Choose motion from the brief. The shared context gives film.js access to FX, 3D, physics, beat and word timing. A beat can use a MOTION.scene module alongside footage and continuous camera work. See examples/handoff and ORIGINAL.md. Always keep colors, typography, style choices, language, voice and public attribution specific to the project. Separate archive audits from checks of the exported movie.
